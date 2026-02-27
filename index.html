@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>台中市醫師夫人聯誼會</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3f8;--paper:#ede8f4;--sur:#fff;--sur2:#fdfcff;--inset:#e8e2f0;
+  --sage:#7c5c9e;--sage-l:#9b7cbf;--sage-d:#4a2d78;--sage-p:#efe8f8;--sage-g:rgba(124,92,158,.12);--sage-r:rgba(124,92,158,.28);
+  --gold:#c06080;--gold-l:#d4809c;--gold-d:#8c3060;--gold-p:#fce8f0;
+  --rose:#9a4858;--rose-p:#fce8ec;
+  --t1:#18101e;--t2:#261830;--t3:#5a4868;--t4:#9484aa;
+  --bd:#d4cce4;--bd-l:#e6e0f2;--bd-d:#b0a0cc;
+  --g1:#7c5c9e;--g2:#a05880;--g3:#c06080;--g4:#7068b0;--g5:#906898;
+  --sh0:0 1px 4px rgba(60,30,80,.05);--sh1:0 2px 16px rgba(60,30,80,.07);--sh2:0 6px 30px rgba(60,30,80,.10);--sh3:0 16px 52px rgba(60,30,80,.13);--sh4:0 28px 80px rgba(60,30,80,.16);
+  --r:16px;--rs:11px;--rp:999px;
+  --font-d:'Cormorant Garamond',serif;--font-s:'Noto Serif TC',serif;--font-b:'Noto Sans TC',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);background:var(--bg);color:var(--t2);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;cursor:pointer;border:none;background:none}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 90% 60% at -5% -5%,rgba(140,80,160,.07) 0%,transparent 52%),radial-gradient(ellipse 80% 75% at 105% 108%,rgba(192,96,128,.06) 0%,transparent 52%)}
+
+/* ── HEADER ── */
+#hdr{position:sticky;top:0;z-index:400;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);box-shadow:0 2px 20px rgba(22,18,10,.06);padding-top:env(safe-area-inset-top,0)}
+.hgem{height:3px;background:linear-gradient(90deg,transparent,var(--sage-p) 10%,var(--sage-l) 28%,var(--gold-l) 50%,var(--sage-l) 72%,var(--sage-p) 90%,transparent)}
+.hbody{display:flex;align-items:center;justify-content:space-between;padding:14px 26px 11px;gap:16px}
+.brand{flex:1;min-width:0}
+.brand-en{font-family:var(--font-d);font-style:italic;font-size:10px;letter-spacing:5px;color:var(--sage);text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.brand-zh{font-family:var(--font-s);font-size:19px;font-weight:600;letter-spacing:3.5px;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-zh em{font-family:var(--font-d);font-style:italic;font-weight:400;color:var(--gold-d);font-size:14px;margin-left:8px;letter-spacing:2px}
+.hstats{display:flex;flex-shrink:0}
+.hstat{text-align:center;padding:2px 14px;border-left:1px solid var(--bd)}.hstat:first-child{border-left:none}
+.hstat-n{font-family:var(--font-d);font-size:28px;font-weight:600;color:var(--sage-d);line-height:1}
+.hstat-l{font-size:11px;color:var(--t4);letter-spacing:2px;margin-top:2px}
+.sync-row{display:flex;align-items:center;gap:10px;padding:5px 26px;background:var(--inset);border-top:1px solid var(--bd-l)}
+.sdot{width:7px;height:7px;border-radius:50%;background:#a87ec8;box-shadow:0 0 7px rgba(168,126,200,.7);animation:pulse 2.8s ease-in-out infinite;flex-shrink:0}
+.sdot.sy{background:var(--gold);box-shadow:0 0 7px rgba(176,128,48,.6)}.sdot.off{background:var(--bd-d);box-shadow:none;animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.stxt{font-size:11px;color:var(--t4);letter-spacing:1px;flex:1}
+.sbtn{font-size:11px;color:var(--sage-d);background:var(--sage-p);border:1px solid var(--sage-r);padding:4px 14px;border-radius:var(--rp);letter-spacing:1px;transition:all .2s}.sbtn:hover{background:var(--sage-g)}
+
+/* Nav */
+.nav{display:flex;border-top:1px solid var(--bd);background:var(--sur)}
+.ntab{flex:1;padding:11px 6px 14px;text-align:center;cursor:pointer;font-family:var(--font-s);font-size:14px;font-weight:500;letter-spacing:2px;color:var(--t4);border-bottom:2.5px solid transparent;transition:all .3s;user-select:none;-webkit-tap-highlight-color:transparent}
+.ni{display:block;font-size:18px;margin-bottom:4px;opacity:.4;transition:opacity .3s}
+.ntab:hover{color:var(--sage)}.ntab:hover .ni{opacity:.75}
+.ntab.on{color:var(--sage-d);border-bottom-color:var(--sage)}.ntab.on .ni{opacity:1}
+
+/* ── LAYOUT ── */
+.wrap{max-width:980px;margin:0 auto;padding:30px 20px 116px;position:relative;z-index:1}
+.pg{display:none}.pg.on{display:block;animation:fadeUp .38s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Search */
+.srch{position:relative;margin-bottom:24px}
+.srch input{width:100%;padding:15px 22px 15px 52px;background:var(--sur);border:1.5px solid var(--bd);border-radius:var(--r);font-size:17px;color:var(--t2);outline:none;box-shadow:var(--sh0);transition:all .25s}
+.srch input:focus{border-color:var(--sage-l);box-shadow:0 0 0 4px var(--sage-g),var(--sh1)}
+.srch input::placeholder{color:var(--t4)}
+.sic{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--sage-l);font-size:17px;pointer-events:none}
+
+/* Section heading */
+.sechd{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.secln{flex:1;height:1px}.secln.l{background:linear-gradient(90deg,transparent,var(--bd))}.secln.r{background:linear-gradient(90deg,var(--bd),transparent)}
+.sect{font-family:var(--font-d);font-style:italic;font-size:14px;letter-spacing:4px;color:var(--sage-d);white-space:nowrap}
+
+/* Toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding:13px 18px;background:var(--sur);border:1.5px solid var(--bd-l);border-radius:var(--r);box-shadow:var(--sh0)}
+.tb-info{font-family:var(--font-d);font-style:italic;font-size:15px;color:var(--t3);letter-spacing:1px}
+.tb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{font-size:13px;padding:8px 18px;border-radius:var(--rp);letter-spacing:1px;transition:all .2s;font-family:var(--font-s)}
+.tbtn.add{background:var(--sage-p);color:var(--sage-d);border:1.5px solid var(--sage-r)}.tbtn.add:hover{background:var(--sage-g)}
+.tbtn.mgr{background:var(--gold-p);color:var(--gold-d);border:1.5px solid rgba(176,128,48,.3)}.tbtn.mgr:hover{background:rgba(176,128,48,.12)}
+
+/* ── OFFICER SECTIONS ── */
+.osec{margin-bottom:40px}
+.osec-banner{display:flex;align-items:stretch;margin-bottom:18px;border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh1);border:1px solid var(--bd-l)}
+.osec-stripe{width:6px;flex-shrink:0}
+.osec-inner{flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 20px;background:var(--sur)}
+.osec-title{font-family:var(--font-s);font-size:21px;font-weight:600;letter-spacing:3px}
+.osec-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head-chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:6px 16px;border-radius:var(--rp);color:#fff;letter-spacing:1.5px;font-family:var(--font-s);font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.osec-cnt{font-size:13px;color:var(--t4);letter-spacing:1px}
+
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:14px}
+.ocard{background:var(--sur);border:1px solid var(--bd-l);border-radius:var(--r);padding:24px 14px 20px;text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,background .18s;-webkit-tap-highlight-color:transparent}
+.ocard:hover{transform:translateY(-5px);box-shadow:var(--sh2);background:var(--sur2)}
+.ocard::after{content:'';position:absolute;bottom:0;left:20px;right:20px;height:2.5px;border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.ocard:hover::after{transform:scaleX(1)}
+.ocard.head{border-width:1.5px;background:linear-gradient(168deg,#fff 0%,#faf8f2 100%)}
+.ocard.head::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+
+.ophw{width:110px;height:110px;border-radius:50%;margin:0 auto 16px;position:relative}
+.ocard.head .ophw{width:130px;height:130px}
+.oph{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,var(--paper),var(--bd-l));border:2.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.ocard.head .oph{border-width:3px;font-size:50px}
+.phring{position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--sur),var(--sur)) padding-box,linear-gradient(135deg,var(--sage-l),var(--gold-l),var(--sage-l)) border-box;pointer-events:none;opacity:0;transition:opacity .25s}
+.ocard.head .phring{opacity:1}.ocard:hover .phring{opacity:1}
+.phup{position:absolute;inset:0;border-radius:50%;background:rgba(16,12,8,.52);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;color:#fff;font-size:20px;backdrop-filter:blur(4px)}
+.ophw:hover .phup,.mava:hover .phup{opacity:1}
+
+.htag{display:inline-block;font-size:12px;color:#fff;padding:4px 14px;border-radius:var(--rp);margin-bottom:10px;font-family:var(--font-s);font-weight:500;letter-spacing:2px;box-shadow:0 2px 7px rgba(0,0,0,.18)}
+.oname{font-family:var(--font-s);font-size:19px;font-weight:500;letter-spacing:2.5px;color:var(--t1);margin-bottom:7px}
+.ocard.head .oname{font-size:22px;font-weight:700}
+.orolebadge{display:inline-block;font-size:12px;padding:3px 12px;border-radius:var(--rp);margin-bottom:10px;letter-spacing:2px;font-family:var(--font-s)}
+.ogrpbadge{font-size:11px;color:var(--t4);letter-spacing:1px;margin-bottom:9px}
+.otel{display:block;font-size:14px;padding:7px 12px;border-radius:var(--rp);transition:all .2s;letter-spacing:.5px;border:1px solid transparent;text-align:center}
+.otel:hover{filter:brightness(1.1)}
+
+/* ── GROUP PILLS ── */
+.gpills{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.gp{padding:9px 20px;border:1.5px solid var(--bd);border-radius:var(--rp);font-size:14px;font-family:var(--font-s);letter-spacing:2px;color:var(--t3);cursor:pointer;transition:all .22s;background:var(--sur);-webkit-tap-highlight-color:transparent}
+.gp:hover{border-color:var(--sage-l);color:var(--sage-d);background:var(--sage-p)}
+.gp.on{color:#fff;border-color:transparent;box-shadow:var(--sh0)}
+.gp[data-g="all"].on{background:var(--sage-d)}.gp[data-g="1"].on{background:var(--g1)}.gp[data-g="2"].on{background:var(--g2)}.gp[data-g="3"].on{background:var(--g3)}.gp[data-g="4"].on{background:var(--g4)}.gp[data-g="5"].on{background:var(--g5)}
+
+/* ── MEMBER ROWS ── */
+.mlist{display:flex;flex-direction:column;gap:9px}
+.mrow{background:var(--sur);border:1px solid var(--bd-l);border-radius:var(--r);padding:14px 18px 14px 24px;display:flex;align-items:center;gap:14px;cursor:pointer;position:relative;overflow:hidden;transition:all .22s;-webkit-tap-highlight-color:transparent}
+.mrow::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:var(--r) 0 0 var(--r)}
+.mrow[data-g="1"]::before{background:var(--g1)}.mrow[data-g="2"]::before{background:var(--g2)}.mrow[data-g="3"]::before{background:var(--g3)}.mrow[data-g="4"]::before{background:var(--g4)}.mrow[data-g="5"]::before{background:var(--g5)}
+.mrow:hover{background:var(--paper);box-shadow:var(--sh1);transform:translateX(3px)}
+.mava{width:72px;height:72px;border-radius:50%;background:linear-gradient(145deg,var(--paper),var(--bd-l));border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;overflow:hidden;position:relative}
+.minfo{flex:1;min-width:0}
+.mname{font-family:var(--font-s);font-size:20px;font-weight:500;letter-spacing:2px;color:var(--t1);margin-bottom:5px}
+.mbadges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.mbadge{font-size:11px;padding:2px 9px;border-radius:var(--rp);font-weight:500;letter-spacing:1px;line-height:1.6}
+.mbadge.ldr{background:var(--gold-d);color:#fff}
+.mbadge.ofr{background:var(--sage-d);color:#fff}
+.mbadge.grp{color:#fff}
+.msub{font-size:14px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtns{display:flex;gap:7px;flex-shrink:0}
+.mbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--t3);transition:all .2s;-webkit-tap-highlight-color:transparent}
+.mbtn:active{transform:scale(.9)}
+.mbtn.c:hover{background:var(--sage);border-color:var(--sage);color:#fff;box-shadow:0 3px 10px rgba(124,92,158,.38)}
+.mbtn.m:hover{background:var(--g3);border-color:var(--g3);color:#fff;box-shadow:0 3px 10px rgba(176,114,96,.38)}
+
+/* ── CALENDAR ── */
+.calcard{background:var(--sur);border:1px solid var(--bd-l);border-radius:var(--r);margin-bottom:22px;overflow:hidden;box-shadow:var(--sh2)}
+.cal-hd{background:linear-gradient(138deg,var(--sage-d) 0%,var(--sage) 100%);padding:20px 22px;display:flex;align-items:center;justify-content:space-between}
+.calnav{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.36);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.calnav:hover{background:rgba(255,255,255,.32)}
+.calyr{font-family:var(--font-d);font-style:italic;font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.65);text-align:center;margin-bottom:2px}
+.calmo{font-family:var(--font-d);font-size:30px;font-weight:600;color:#fff;letter-spacing:3px;text-align:center}
+.calbody{padding:16px 14px 14px}
+.caldow{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:7px}
+.cdow{text-align:center;font-family:var(--font-d);font-style:italic;font-size:12px;letter-spacing:2px;color:var(--sage-d);padding:4px 0}
+.caldays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:9px;cursor:pointer;transition:all .18s;position:relative;color:var(--t2);-webkit-tap-highlight-color:transparent}
+.cday:hover{background:var(--sage-p)}.cday.grey{color:var(--bd-d);pointer-events:none}
+.cday.today{background:var(--sage);color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(78,125,98,.42)}
+.cday.hasev::after{content:'';position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.cday.today.hasev::after{background:rgba(255,255,255,.85)}.cday.sel{outline:2px solid var(--sage-l);outline-offset:2px}
+
+.evc{background:var(--sur);border:1px solid var(--bd-l);border-radius:var(--r);padding:16px 18px 16px 22px;display:flex;gap:18px;margin-bottom:10px;position:relative;overflow:hidden;transition:all .22s;cursor:pointer}
+.evc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:var(--r) 0 0 var(--r);background:linear-gradient(to bottom,var(--sage),var(--gold))}
+.evc:hover{box-shadow:var(--sh1);transform:translateX(3px);background:var(--sur2)}
+.evdt{text-align:center;min-width:50px;flex-shrink:0}
+.evmo{font-family:var(--font-d);font-style:italic;font-size:12px;letter-spacing:3px;color:var(--sage-d);text-transform:uppercase}
+.evd{font-family:var(--font-d);font-size:38px;font-weight:600;color:var(--t1);line-height:1}
+.evwk{font-size:11px;color:var(--t4);letter-spacing:1px;margin-top:2px}
+.evinfo{flex:1;min-width:0}
+.evn{font-family:var(--font-s);font-size:18px;font-weight:500;margin-bottom:4px;color:var(--t1)}
+.evd2{font-size:14px;color:var(--t3);line-height:1.7}
+.evc-past{opacity:.55}
+.evc-past::before{background:linear-gradient(to bottom,var(--t4),var(--bd-d))!important}
+.evc-past .evd{color:var(--t4)}
+#editPhW:hover .phup{opacity:1}
+
+/* FAB */
+.fab{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom,0));right:24px;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--sage-d),var(--sage));color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(74,45,120,.42),0 0 0 8px rgba(124,92,158,.1);transition:all .3s cubic-bezier(.22,1,.36,1);z-index:100;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fab:hover{transform:scale(1.12) rotate(45deg);box-shadow:0 8px 32px rgba(74,45,120,.5),0 0 0 12px rgba(124,92,158,.13)}
+
+/* ── OVERLAYS ── */
+.ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(16,12,8,.44);align-items:flex-end;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ov.on{display:flex;animation:ovIn .3s ease}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--sur);width:100%;max-width:600px;max-height:93vh;overflow-y:auto;border-radius:24px 24px 0 0;box-shadow:var(--sh4);padding-bottom:env(safe-area-inset-bottom,16px)}
+@media(min-width:620px){.ov{align-items:center;padding:22px}.modal{border-radius:var(--r);max-height:90vh}}
+.mhdr{background:linear-gradient(138deg,var(--sage-d),var(--sage));padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-radius:24px 24px 0 0;position:sticky;top:0;z-index:10}
+@media(min-width:620px){.mhdr{border-radius:var(--r) var(--r) 0 0}}
+.mttl{font-family:var(--font-d);font-style:italic;font-size:19px;letter-spacing:2.5px;color:#fff}
+.mx{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.36);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .2s;flex-shrink:0}.mx:hover{background:rgba(255,255,255,.35)}
+.mbdy{padding:24px 24px 28px}
+
+/* Detail */
+.dphw{width:140px;height:140px;border-radius:50%;margin:0 auto 12px;position:relative;cursor:pointer}
+.dph{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,var(--paper),var(--bd-l));display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden;border:3px solid var(--bd)}
+.dph img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.dphring{position:absolute;inset:-5px;border-radius:50%;border:2.5px solid transparent;background:linear-gradient(var(--sur),var(--sur)) padding-box,linear-gradient(135deg,var(--sage-l),var(--gold-l),var(--sage-l)) border-box;pointer-events:none}
+.dphup{position:absolute;inset:0;border-radius:50%;background:rgba(16,12,8,.52);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;color:#fff;font-size:22px;backdrop-filter:blur(4px)}
+.dphw:hover .dphup{opacity:1}
+.dphhint{text-align:center;font-family:var(--font-d);font-style:italic;font-size:12px;color:var(--t4);letter-spacing:2px;margin-bottom:18px}
+.dname{font-family:var(--font-s);font-size:28px;font-weight:700;text-align:center;letter-spacing:4px;color:var(--t1);margin-bottom:10px}
+.droles{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:20px}
+.drole{font-size:13px;padding:5px 16px;border-radius:var(--rp);font-family:var(--font-s);letter-spacing:2px}
+.drole.of{background:var(--sage-d);color:#fff}.drole.ldr{background:var(--gold-d);color:#fff}
+.drole.grp{border:1.5px solid;background:transparent}
+.dl{height:1px;background:linear-gradient(90deg,transparent,var(--bd-l),transparent);margin:2px 0}
+.irow{display:flex;align-items:flex-start;gap:14px;padding:12px 0}
+.iico{font-size:19px;flex-shrink:0;margin-top:2px;width:26px;text-align:center}
+.ilbl{font-family:var(--font-d);font-style:italic;font-size:11px;letter-spacing:3px;color:var(--sage-d);text-transform:uppercase;margin-bottom:3px}
+.ival{font-size:16px;color:var(--t2);line-height:1.6;word-break:break-all}
+.ival a{color:var(--sage-d)}
+.dacts{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap}
+.da{flex:1;padding:14px 6px;font-family:var(--font-s);font-size:14px;letter-spacing:1.5px;border-radius:var(--rs);transition:all .2s;cursor:pointer;text-align:center;min-width:72px}
+.da.c{background:var(--sage);color:#fff;border:none;box-shadow:0 3px 10px rgba(124,92,158,.3)}.da.c:hover{background:var(--sage-d)}
+.da.m{background:var(--g3);color:#fff;border:none;box-shadow:0 3px 10px rgba(176,114,96,.3)}.da.m:hover{filter:brightness(1.08)}
+.da.e{background:var(--gold);color:#fff;border:none;box-shadow:0 3px 10px rgba(176,128,48,.3)}.da.e:hover{background:var(--gold-d)}
+.da.cl{background:transparent;border:1.5px solid var(--bd);color:var(--t3)}.da.cl:hover{border-color:var(--sage-l);color:var(--sage-d)}
+
+/* Form */
+.fsec{font-family:var(--font-d);font-style:italic;font-size:13px;letter-spacing:3px;color:var(--sage-d);margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--bd-l)}
+.fg{margin-bottom:15px}
+.fl{font-family:var(--font-d);font-style:italic;font-size:12px;letter-spacing:3.5px;color:var(--sage-d);display:block;margin-bottom:7px;text-transform:uppercase}
+.fi,.fs,.fta{width:100%;padding:13px 15px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);font-size:16px;color:var(--t2);outline:none;transition:all .2s}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--sage-l);box-shadow:0 0 0 4px var(--sage-g)}
+.fta{resize:vertical;min-height:76px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fbtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.fb{flex:1;padding:14px;border-radius:var(--rs);font-family:var(--font-s);font-size:15px;letter-spacing:2px;cursor:pointer;transition:all .2s;text-align:center;min-width:90px}
+.fb.sv{background:linear-gradient(138deg,var(--sage-d),var(--sage));color:#fff;border:none;box-shadow:0 3px 10px rgba(124,92,158,.28)}.fb.sv:hover{opacity:.9;transform:translateY(-1px)}
+.fb.del{background:#b83030;color:#fff;border:none;box-shadow:0 3px 10px rgba(184,48,48,.28);flex:0 0 auto;padding:14px 20px}.fb.del:hover{filter:brightness(1.1)}
+.fb.cn{background:transparent;border:1.5px solid var(--bd);color:var(--t3)}.fb.cn:hover{border-color:var(--sage-l);color:var(--sage-d)}
+
+
+/* ── LIGHTBOX ── */
+.lbov{display:none;position:fixed;inset:0;z-index:800;background:rgba(8,6,4,.92);align-items:center;justify-content:center;cursor:zoom-out;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.lbov.on{display:flex;animation:ovIn .25s ease}
+.lbimg{max-width:92vw;max-height:88vh;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.7);object-fit:contain;animation:lbIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes lbIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.lbname{position:fixed;bottom:calc(32px + env(safe-area-inset-bottom,0));left:50%;transform:translateX(-50%);color:rgba(255,255,255,.82);font-family:var(--font-s);font-size:17px;letter-spacing:3px;text-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
+.lbclose{position:fixed;top:calc(18px + env(safe-area-inset-top,0));right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;backdrop-filter:blur(8px)}
+.lbclose:hover{background:rgba(255,255,255,.28)}
+.lbnophoto{color:rgba(255,255,255,.5);font-family:var(--font-d);font-style:italic;font-size:18px;letter-spacing:3px}
+
+/* ── CROPPER ── */
+.crop-ov{display:none;position:fixed;inset:0;z-index:700;background:rgba(10,6,18,.92);flex-direction:column;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.crop-ov.on{display:flex;animation:ovIn .25s ease}
+.crop-box{background:#1a1228;border-radius:20px;overflow:hidden;box-shadow:0 28px 80px rgba(60,0,80,.5);width:100%;max-width:480px;display:flex;flex-direction:column}
+.crop-hdr{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(168,126,200,.25)}
+.crop-title{font-family:var(--font-s);font-size:16px;letter-spacing:2px;color:rgba(255,255,255,.88)}
+.crop-stage{position:relative;overflow:hidden;background:#0d0818;display:flex;align-items:center;justify-content:center;height:300px}
+@media(min-height:700px){.crop-stage{height:360px}}
+.crop-stage img{max-width:100%;max-height:100%;display:block;transform-origin:center center;user-select:none;-webkit-user-drag:none;touch-action:none}
+.crop-mask{position:absolute;inset:0;pointer-events:none}
+.crop-mask svg{width:100%;height:100%}
+.crop-controls{padding:16px 20px;display:flex;flex-direction:column;gap:12px;background:#1a1228}
+.crop-slider-row{display:flex;align-items:center;gap:12px}
+.crop-slider-lbl{font-size:12px;color:rgba(168,126,200,.8);letter-spacing:2px;width:36px;text-align:center;font-family:var(--font-s)}
+.crop-slider{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:rgba(168,126,200,.3);outline:none}
+.crop-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--sage-l);cursor:pointer;box-shadow:0 0 8px rgba(155,124,191,.6)}
+.crop-acts{display:flex;gap:10px}
+.crop-btn{flex:1;padding:12px;border-radius:var(--rs);font-family:var(--font-s);font-size:14px;letter-spacing:2px;cursor:pointer;transition:all .2s;border:none}
+.crop-btn.ok{background:linear-gradient(135deg,var(--sage-d),var(--sage));color:#fff;box-shadow:0 3px 12px rgba(124,92,158,.4)}
+.crop-btn.ok:hover{opacity:.9}
+.crop-btn.cn{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15)}
+.crop-btn.cn:hover{background:rgba(255,255,255,.14)}
+
+/* ══ LOGIN SCREEN ══ */
+#loginScreen{position:fixed;inset:0;z-index:2000;background:linear-gradient(160deg,#1a0838 0%,#2e1060 40%,#4a1880 70%,#2a0848 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;transition:opacity .5s;overflow:hidden}
+#loginScreen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(200,150,255,.12) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(255,140,180,.08) 0%,transparent 60%);pointer-events:none}
+#loginScreen.hide{opacity:0;pointer-events:none}
+.login-gem{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.08));border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 22px;box-shadow:0 12px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(8px);animation:gemFloat 4s ease-in-out infinite}
+@keyframes gemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.login-org{font-family:var(--font-s);font-size:20px;font-weight:700;letter-spacing:5px;color:rgba(255,255,255,.95);text-align:center;margin-bottom:6px;text-shadow:0 2px 12px rgba(180,120,255,.5)}
+.login-sub{font-family:var(--font-s);font-size:12px;letter-spacing:3px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:36px}
+.login-card{width:100%;max-width:360px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:24px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.3);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.login-lbl{font-family:var(--font-s);font-size:12px;letter-spacing:2.5px;color:rgba(255,255,255,.6);margin-bottom:10px}
+.login-input{width:100%;padding:15px 18px;border:1.5px solid rgba(255,255,255,.2);border-radius:14px;font-size:20px;font-family:var(--font-b);letter-spacing:4px;background:rgba(255,255,255,.1);color:#fff;outline:none;transition:all .2s;-webkit-appearance:none}
+.login-input::placeholder{color:rgba(255,255,255,.3);letter-spacing:2px;font-size:16px}
+.login-input:focus{border-color:rgba(200,160,255,.7);background:rgba(255,255,255,.15);box-shadow:0 0 0 3px rgba(180,120,255,.2)}
+.login-input.err{border-color:rgba(255,100,130,.8);box-shadow:0 0 0 3px rgba(255,100,130,.15);animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.login-btn{width:100%;margin-top:20px;padding:16px;border-radius:var(--rp);background:linear-gradient(135deg,rgba(180,100,255,.9),rgba(220,80,140,.85));color:#fff;font-family:var(--font-s);font-size:15px;letter-spacing:4px;border:none;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(180,100,255,.4)}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(180,100,255,.5)}
+.login-btn:active{transform:translateY(0);opacity:.85}
+.login-err{margin-top:14px;text-align:center;font-family:var(--font-s);font-size:13px;letter-spacing:1.5px;color:rgba(255,140,160,.9);min-height:20px}
+.login-hint{margin-top:16px;text-align:center;font-size:12px;color:rgba(255,255,255,.35);font-family:var(--font-s);letter-spacing:1.5px}
+/* admin lock badge */
+.admin-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--rp);background:var(--sage-p);border:1px solid var(--sage-r);font-size:12px;font-family:var(--font-s);letter-spacing:1.5px;color:var(--sage-d);cursor:pointer;transition:all .2s;margin-left:8px}
+.admin-badge:hover{background:var(--sage-g)}
+/* manage page lock overlay */
+#mgtLock{display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:80px 24px;min-height:300px}
+#mgtLock.on{display:flex}
+#mgtLock .lock-ico{font-size:52px}
+#mgtLock .lock-msg{font-family:var(--font-s);font-size:15px;letter-spacing:2px;color:var(--t3);text-align:center}
+
+input[type=file]{display:none}[hidden]{display:none!important}
+.empty{color:var(--t4);padding:40px 20px;text-align:center;font-family:var(--font-d);font-style:italic;font-size:17px;letter-spacing:3px}
+.toast{position:fixed;bottom:calc(108px + env(safe-area-inset-bottom,0));left:50%;transform:translateX(-50%) translateY(10px);background:var(--t1);color:rgba(255,255,255,.88);padding:12px 28px;border-radius:var(--rs);font-family:var(--font-s);font-size:14px;letter-spacing:2px;opacity:0;transition:all .35s;z-index:999;pointer-events:none;white-space:nowrap;box-shadow:var(--sh4);border:1px solid rgba(78,125,98,.25)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Confirm */
+.cov{display:none;position:fixed;inset:0;z-index:600;background:rgba(16,12,8,.52);align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:20px}
+.cov.on{display:flex;animation:ovIn .25s ease}
+.cbox{background:var(--sur);border-radius:var(--r);padding:30px 26px;max-width:380px;width:100%;box-shadow:var(--sh4)}
+.cbox-t{font-family:var(--font-s);font-size:19px;font-weight:600;color:var(--t1);margin-bottom:9px;letter-spacing:1px}
+.cbox-m{font-size:16px;color:var(--t3);line-height:1.65;margin-bottom:22px}
+.cbox-acts{display:flex;gap:10px}
+
+/* ── MANAGE PAGE ── */
+.mgt-section{background:var(--sur);border:1px solid var(--bd-l);border-radius:var(--r);margin-bottom:20px;overflow:hidden;box-shadow:var(--sh0)}
+.mgt-hdr{padding:16px 20px;background:var(--inset);border-bottom:1px solid var(--bd-l);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mgt-hdr-t{font-family:var(--font-s);font-size:16px;font-weight:600;letter-spacing:2px;color:var(--t1)}
+.mgt-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--bd-l);transition:background .18s}
+.mgt-row:hover{background:var(--sur2)}
+.mgt-name{font-family:var(--font-s);font-size:17px;font-weight:500;letter-spacing:1.5px;flex:1;min-width:0}
+.mgt-sub{font-size:13px;color:var(--t4);margin-top:2px}
+.mgt-badge{font-size:11px;padding:2px 9px;border-radius:var(--rp);font-weight:500;letter-spacing:1px}
+.mgt-badge.ldr{background:var(--gold-d);color:#fff}
+.mgt-badge.ofr{background:var(--sage-d);color:#fff}
+.mgt-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--t3);transition:all .2s;flex-shrink:0}
+.mgt-btn:hover{background:var(--sage-p);border-color:var(--sage-r);color:var(--sage-d)}
+
+/* Responsive */
+@media(max-width:430px){
+  .hstats{display:none}.brand-zh{font-size:16px;letter-spacing:2px}
+  .ogrid{grid-template-columns:repeat(2,1fr);gap:11px}
+  .wrap{padding:16px 14px 100px}.hbody{padding:11px 15px 9px}.sync-row{padding:5px 15px}
+  .frow{grid-template-columns:1fr}
+}
+@media(min-width:540px){.ogrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}}
+@media(min-width:768px){.hbody{padding:16px 34px 12px}.sync-row{padding:6px 34px}.wrap{padding:32px 30px 110px}.ogrid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}}
+@media(min-width:1024px){.ogrid{grid-template-columns:repeat(auto-fill,minmax(186px,1fr))}}
+</style>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<!-- ══ LOGIN SCREEN ══ -->
+<div id="loginScreen">
+  <div class="login-gem">🌸</div>
+  <div class="login-org">台中市醫師夫人聯誼會</div>
+  <div class="login-sub">通訊錄 · 請輸入手機號碼登入</div>
+  <div class="login-card">
+    <div class="login-lbl">手機號碼</div>
+    <input class="login-input" id="loginInput" type="tel" inputmode="numeric" maxlength="15"
+      placeholder="09XXXXXXXX" autocomplete="tel"
+      onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">登　入</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-hint" id="loginHint">輸入您的手機號碼登入 · 幹部可使用管理功能</div>
+  </div>
+</div>
+
+
+<div id="hdr">
+  <div class="hgem"></div>
+  <div class="hbody">
+    <div class="brand">
+      <div class="brand-en">Taichung Medical Ladies Association</div>
+      <div class="brand-zh">台中市醫師夫人聯誼會<em>Directory</em></div>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hstat-n" id="hOC">19</div><div class="hstat-l">幹部</div></div>
+      <div class="hstat"><div class="hstat-n" id="hMC">120</div><div class="hstat-l">會員</div></div>
+      <div class="hstat"><div class="hstat-n">5</div><div class="hstat-l">分組</div></div>
+    </div>
+  </div>
+  <div class="sync-row">
+    <div class="sdot" id="sdot"></div>
+    <span class="stxt" id="stxt">已同步 · 資料即時更新</span>
+    <button class="sbtn" onclick="doSync()">↻ 同步</button>
+    <span class="admin-badge" id="adminBadge" onclick="showAdminMenu()" title="管理員選項"><span id="adminLockIco">🔒</span> <span id="adminName">—</span></span><button class="sbtn" onclick="doLogout()" style="margin-left:4px;font-size:12px" title="登出">登出</button>
+  </div>
+  <div class="nav">
+    <div class="ntab on"  onclick="switchPg('officers',this)"><span class="ni">♛</span>幹部介紹</div>
+    <div class="ntab"     onclick="switchPg('groups',this)"><span class="ni">❋</span>分組介紹</div>
+    <div class="ntab"     onclick="switchPg('calendar',this)"><span class="ni">◈</span>行事曆</div>
+    <div class="ntab"     onclick="switchPg('manage',this)"><span class="ni">⚙</span>管理</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ── 幹部介紹 ── -->
+  <div class="pg on" id="pg-officers">
+    <div class="srch"><span class="sic">✦</span><input type="text" id="osrch" placeholder="搜尋姓名、職稱、診所、地址…" oninput="filterO(this.value)"></div>
+    <div class="sechd"><div class="secln l"></div><div class="sect">Executive Board · 幹部名單</div><div class="secln r"></div></div>
+    <div id="oSecs"></div>
+  </div>
+
+  <!-- ── 分組介紹 ── -->
+  <div class="pg" id="pg-groups">
+    <div class="srch"><span class="sic">✦</span><input type="text" id="msrch" placeholder="搜尋姓名、電話、診所、地址、先生…" oninput="filterM(this.value)"></div>
+    <div class="gpills">
+      <div class="gp on" data-g="all" onclick="switchG('all',this)">全部</div>
+      <div class="gp" data-g="1" onclick="switchG('1',this)">第一組</div>
+      <div class="gp" data-g="2" onclick="switchG('2',this)">第二組</div>
+      <div class="gp" data-g="3" onclick="switchG('3',this)">第三組</div>
+      <div class="gp" data-g="4" onclick="switchG('4',this)">第四組</div>
+      <div class="gp" data-g="5" onclick="switchG('5',this)">第五組</div>
+    </div>
+    <div class="toolbar">
+      <span class="tb-info" id="mInfo">共 120 位會員</span>
+      <div class="tb-acts">
+        <button class="tbtn add" onclick="openEdit(null)">＋ 新增成員</button>
+      </div>
+    </div>
+    <div class="sechd"><div class="secln l"></div><div class="sect" id="gtitle">Members · 全體會員</div><div class="secln r"></div></div>
+    <div class="mlist" id="ml"></div>
+  </div>
+
+  <!-- ── 行事曆 ── -->
+  <div class="pg" id="pg-calendar">
+    <div class="calcard">
+      <div class="cal-hd">
+        <button class="calnav" onclick="calNav(-1)">◀</button>
+        <div><div class="calyr" id="calYr"></div><div class="calmo" id="calMo"></div></div>
+        <button class="calnav" onclick="calNav(1)">▶</button>
+      </div>
+      <div class="calbody">
+        <div class="caldow"><div class="cdow">日</div><div class="cdow">一</div><div class="cdow">二</div><div class="cdow">三</div><div class="cdow">四</div><div class="cdow">五</div><div class="cdow">六</div></div>
+        <div class="caldays" id="calDays"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span class="tb-info" id="evInfo">共 10 個活動</span>
+      <div class="tb-acts">
+        <button class="tbtn add" onclick="openEv(null)">＋ 新增活動</button>
+      </div>
+    </div>
+    <div class="sechd"><div class="secln l"></div><div class="sect" id="evSect">全年活動一覽</div><div class="secln r"></div></div>
+    <div id="evList"></div>
+  </div>
+
+  <!-- ── 管理頁 ── -->
+  <div class="pg" id="pg-manage" style="position:relative">
+    <div id="mgtLock" class="on"><div class="lock-ico">🔒</div><div class="lock-msg">請先登入以使用管理功能</div></div>
+    <div id="mgtContent" style="display:none">
+      <button onclick="forceUpload()" style="width:100%;padding:13px;margin-bottom:16px;border-radius:var(--rp);background:linear-gradient(135deg,#3a7bd5,#5ab4f0);color:#fff;font-family:var(--font-s);font-size:13px;letter-spacing:2px;border:none;cursor:pointer;box-shadow:0 3px 12px rgba(58,123,213,.35)">☁ 強制同步所有資料到 Firebase</button>
+      <div class="sechd"><div class="secln l"></div><div class="sect">Management · 成員管理</div><div class="secln r"></div></div>
+      <div class="toolbar" style="margin-bottom:24px">
+        <span class="tb-info" id="mgtInfo">管理所有成員與幹部設定</span>
+        <div class="tb-acts">
+          <button class="tbtn add" onclick="openEdit(null)">＋ 新增成員</button>
+          <button class="tbtn mgr" onclick="renderMgt()">↻ 重整</button>
+        </div>
+      </div>
+      <div id="mgtList"></div>
+    </div>
+  </div>
+
+</div>
+
+<button class="fab" onclick="onFab()">+</button>
+
+<!-- ══ DETAIL ══ -->
+<div class="ov" id="detOv" onclick="ovBg(event,'detOv')">
+  <div class="modal">
+    <div class="mhdr"><div class="mttl" id="detTtl">個人頁面</div><button class="mx" onclick="closeOv('detOv')">✕</button></div>
+    <div class="mbdy">
+      <div class="dphw" onclick="detPhClick()" style="cursor:zoom-in">
+        <div class="dph" id="detPh">🌸</div>
+        <div class="dphring"></div>
+        <div class="dphup" id="detPhUp">🔍</div>
+      </div>
+      <input type="file" id="phIn" accept="image/*" onchange="onPhCh(event)">
+      <div class="dphhint" id="detPhHint" style="display:flex;align-items:center;justify-content:center;gap:12px">
+        <span style="cursor:pointer;color:var(--sage-d);font-size:13px" onclick="pickPh()">📷 更換照片</span>
+      </div>
+      <div class="dname" id="detName"></div>
+      <div class="droles" id="detRoles"></div>
+      <div class="dl"></div>
+      <div class="irow"><div class="iico">👤</div><div><div class="ilbl">先生姓名</div><div class="ival" id="detHus"></div></div></div>
+      <div class="dl"></div>
+      <div class="irow"><div class="iico">🏥</div><div><div class="ilbl">服務單位</div><div class="ival" id="detCl"></div></div></div>
+      <div class="dl"></div>
+      <div class="irow"><div class="iico">📞</div><div><div class="ilbl">電話</div><div class="ival"><a id="detP" href="#">—</a></div></div></div>
+      <div class="dl"></div>
+      <div class="irow"><div class="iico">🏠</div><div><div class="ilbl">住址</div><div class="ival" id="detA"></div></div></div>
+      <div class="dl"></div>
+      <div class="irow"><div class="iico">🏢</div><div><div class="ilbl">診所地址</div><div class="ival" id="detCA"></div></div></div>
+      <div class="dl"></div>
+      <div class="dacts">
+        <button class="da c" id="daCall">☎ 撥打</button>
+        <button class="da m" id="daMap">🏥 診所導航</button>
+        <button class="da cl" onclick="closeOv('detOv')">關閉</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDIT PERSON ══ -->
+<div class="ov" id="editOv" onclick="ovBg(event,'editOv')">
+  <div class="modal">
+    <div class="mhdr"><div class="mttl" id="editTtl">編輯成員</div><button class="mx" onclick="closeOv('editOv')">✕</button></div>
+    <div class="mbdy">
+      <!-- 照片上傳區 -->
+      <div id="editPhSec" style="text-align:center;margin-bottom:20px">
+        <div id="editPhW" style="width:110px;height:110px;border-radius:50%;margin:0 auto 8px;position:relative;cursor:pointer" onclick="pickEditPh()">
+          <div id="editPh" style="width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,var(--paper),var(--bd-l));border:2.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden">🌸</div>
+          <div style="position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--sur),var(--sur)) padding-box,linear-gradient(135deg,var(--sage-l),var(--gold-l)) border-box;pointer-events:none"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;background:rgba(16,12,8,.52);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;color:#fff;font-size:20px;backdrop-filter:blur(4px)" class="phup">📷</div>
+        </div>
+        <input type="file" id="editPhIn" accept="image/*" onchange="onEditPhCh(event)">
+        <div style="font-family:var(--font-d);font-style:italic;font-size:12px;color:var(--t4);letter-spacing:2px">點擊上傳照片</div>
+      </div>
+
+      <div class="fsec">基本資料</div>
+      <div class="fg"><label class="fl">姓名 *</label><input class="fi" id="e_n" placeholder="請輸入姓名"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">先生姓名</label><input class="fi" id="e_hus"></div>
+        <div class="fg"><label class="fl">電話</label><input class="fi" id="e_ph" placeholder="09xx-xxx-xxx"></div>
+      </div>
+      <div class="fg"><label class="fl">服務單位</label><input class="fi" id="e_cl"></div>
+      <div class="fg"><label class="fl">診所地址</label><input class="fi" id="e_ca"></div>
+      <div class="fg"><label class="fl">住址</label><input class="fi" id="e_ad"></div>
+
+      <div class="fsec">分組設定</div>
+      <div class="frow">
+        <div class="fg"><label class="fl">所屬分組</label>
+          <select class="fs" id="e_grp">
+            <option value="">（無分組）</option>
+            <option value="1">第一組</option><option value="2">第二組</option>
+            <option value="3">第三組</option><option value="4">第四組</option><option value="5">第五組</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">是否為組長</label>
+          <select class="fs" id="e_ldr">
+            <option value="0">否</option>
+            <option value="1">是 （👑 組長）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fsec">幹部職務（選填）</div>
+      <div class="frow">
+        <div class="fg"><label class="fl">幹部組別</label>
+          <input class="fi" id="e_or" list="orList" placeholder="選擇或自行輸入…" autocomplete="off">
+          <datalist id="orList">
+            <option value="會長">
+            <option value="副會長">
+            <option value="財務組">
+            <option value="活動組">
+            <option value="公益組">
+            <option value="文書組">
+            <option value="舞蹈組">
+          </datalist>
+        </div>
+        <div class="fg"><label class="fl">是否為負責人</label>
+          <select class="fs" id="e_oh">
+            <option value="0">否（組員）</option>
+            <option value="1">是（財務長 / 活動長 等）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fbtns">
+        <button class="fb sv" onclick="savePerson()">✓ 儲存</button>
+        <button class="fb del" id="delPBtn" style="display:none" onclick="confDel('person')">✕ 刪除</button>
+        <button class="fb cn" onclick="closeOv('editOv')">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EVENT ══ -->
+<div class="ov" id="evOv" onclick="ovBg(event,'evOv')">
+  <div class="modal">
+    <div class="mhdr"><div class="mttl" id="evTtl">活動</div><button class="mx" onclick="closeOv('evOv')">✕</button></div>
+    <div class="mbdy">
+      <div class="fg"><label class="fl">活動名稱 *</label><input class="fi" id="ev_n" placeholder="請輸入活動名稱"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">日期</label><input class="fi" type="date" id="ev_d"></div>
+        <div class="fg"><label class="fl">時間</label><input class="fi" type="time" id="ev_t"></div>
+      </div>
+      <div class="fg"><label class="fl">地點</label><input class="fi" id="ev_p" placeholder="請輸入地點"></div>
+      <div class="fg"><label class="fl">說明</label><textarea class="fta" id="ev_c" placeholder="活動說明…"></textarea></div>
+      <div class="fbtns">
+        <button class="fb sv" onclick="saveEv()">✓ 儲存</button>
+        <button class="fb del" id="delEvBtn" style="display:none" onclick="confDel('event')">✕ 刪除</button>
+        <button class="fb cn" onclick="closeOv('evOv')">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="cov" id="confOv">
+  <div class="cbox">
+    <div class="cbox-t" id="confT">確認刪除</div>
+    <div class="cbox-m" id="confM">確定要刪除嗎？此操作無法復原。</div>
+    <div class="cbox-acts">
+      <button class="fb sv" style="flex:1;background:#b83030;box-shadow:0 3px 10px rgba(184,48,48,.28)" onclick="doConf()">確認刪除</button>
+      <button class="fb cn" style="flex:1" onclick="closeConf()">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══ CROPPER ══ -->
+
+<div class="crop-ov" id="cropOv">
+  <div class="crop-box">
+    <div class="crop-hdr">
+      <span class="crop-title">✂ 裁切照片</span>
+      <button class="mx" onclick="cancelCrop()" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)">✕</button>
+    </div>
+    <div class="crop-stage" id="cropStage">
+      <img id="cropImg" src="" alt="crop" draggable="false">
+      <div class="crop-mask">
+        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="circleMask">
+              <rect width="480" height="300" fill="white"/>
+              <circle cx="240" cy="150" r="118" fill="black"/>
+            </mask>
+          </defs>
+          <rect width="480" height="300" fill="rgba(10,6,18,.62)" mask="url(#circleMask)"/>
+          <circle cx="240" cy="150" r="118" fill="none" stroke="rgba(168,126,200,.8)" stroke-width="2" stroke-dasharray="6,4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="crop-controls">
+      <div class="crop-slider-row">
+        <span class="crop-slider-lbl">🔍</span>
+        <input class="crop-slider" type="range" id="cropZoom" min="0.5" max="4" step="0.01" value="1" oninput="updateCrop()">
+        <span class="crop-slider-lbl" style="font-size:10px;color:rgba(168,126,200,.5)">縮放</span>
+      </div>
+      <div class="crop-slider-row">
+        <span class="crop-slider-lbl">↔</span>
+        <input class="crop-slider" type="range" id="cropX" min="-200" max="200" step="1" value="0" oninput="updateCrop()">
+        <span class="crop-slider-lbl" style="font-size:10px;color:rgba(168,126,200,.5)">左右</span>
+      </div>
+      <div class="crop-slider-row">
+        <span class="crop-slider-lbl">↕</span>
+        <input class="crop-slider" type="range" id="cropY" min="-200" max="200" step="1" value="0" oninput="updateCrop()">
+        <span class="crop-slider-lbl" style="font-size:10px;color:rgba(168,126,200,.5)">上下</span>
+      </div>
+      <div class="crop-acts">
+        <button class="crop-btn ok" onclick="confirmCrop()">✓ 確認裁切</button>
+        <button class="crop-btn cn" onclick="cancelCrop()">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ══ LIGHTBOX ══ -->
+<div class="lbov" id="lbOv" onclick="closeLb()">
+  <button class="lbclose" onclick="closeLb()">✕</button>
+  <div id="lbContent"></div>
+  <div class="lbname" id="lbName"></div>
+</div>
+<script>
+/* ════════════ DATA ════════════ */
+let people = [{"id": "p0", "name": "黃秀芳", "group": "1", "isLeader": true, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0953854900", "address": "臺中市豐原區南陽路 437 號11 樓", "clinicAddr": "臺中市豐原區中正路 430 號", "clinic": "王世裕小兒科診所", "husband": "王世裕", "photo": null}, {"id": "p1", "name": "蔡美玲", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0937282388", "address": "臺中市大雅區民興街25 號", "clinicAddr": "臺中市大雅區民興街25 號", "clinic": "廖耳鼻喉科診所", "husband": "廖世權", "photo": null}, {"id": "p2", "name": "許淑敏", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0933512092", "address": "臺中市西區民權路233 巷 7 號 6 樓之 1", "clinicAddr": "臺中市西區臺灣大道二段181 號 3 樓", "clinic": "丁鴻志婦產科診所", "husband": "丁鴻志", "photo": null}, {"id": "p3", "name": "林淑琴", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0930649515", "address": "臺中市南屯區黎明路一段1006 號", "clinicAddr": "臺中市南屯區黎明路一段1006 號", "clinic": "黎明牙醫診所", "husband": "郭順隆", "photo": null}, {"id": "p4", "name": "張秀如", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0919005019", "address": "臺中市西屯區市政北七路168 號 12 樓之 5", "clinicAddr": "臺中市南區復興路一段368 號", "clinic": "文聖診所", "husband": "易文仁", "photo": null}, {"id": "p5", "name": "張麗利", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910612035", "address": "臺中市北屯區松義街 273 巷 36 號", "clinicAddr": "臺中市豐原區中山路 482 號", "clinic": "光榮中醫診所", "husband": "蕭福秋", "photo": null}, {"id": "p6", "name": "廖慧珠", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0937301080", "address": "臺中市東山路一段192 巷 56 弄 15 號", "clinicAddr": "臺中市北屯區北屯路299-1 號", "clinic": "尚義診所", "husband": "陳尚義", "photo": null}, {"id": "p7", "name": "張麗月", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0936318184", "address": "臺中市北區忠太東路 55 號 6 樓之 3", "clinicAddr": "臺中市北區民權路533 號", "clinic": "洪亮診所", "husband": "洪一川", "photo": null}, {"id": "p8", "name": "賴麗玲", "group": "1", "isLeader": false, "officerRole": "活動組", "isOfficerHead": false, "officerTitle": "", "phone": "0918903718", "address": "臺中市西屯區市政北一路258 號 3 樓之 1", "clinicAddr": "臺中市龍井區新興路45-2 號", "clinic": "崇祐診所", "husband": "黃錫鑫", "photo": null}, {"id": "p9", "name": "楊宜嫣", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0922462215", "address": "臺中市西區民權路 233 巷 7 號 8 樓", "clinicAddr": "臺中市西區民權路 233 巷 7 號 8 樓", "clinic": "全真婦產科診所", "husband": "陳文彧", "photo": null}, {"id": "p10", "name": "徐翊津", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0963020456", "address": "臺中市東區福仁街200 巷 5 弄 1 號", "clinicAddr": "臺中市大里區中興路一段263 號", "clinic": "順和眼科診所", "husband": "楊榮權", "photo": null}, {"id": "p11", "name": "徐慧華", "group": "1", "isLeader": false, "officerRole": "活動組", "isOfficerHead": true, "officerTitle": "活動長", "phone": "0912300563", "address": "臺中市北屯區文心路四段268 號 15 樓之 1", "clinicAddr": "臺中市北屯區北屯路385 號", "clinic": "光馨家醫科診所", "husband": "桑開培", "photo": null}, {"id": "p12", "name": "曾惠樺", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0966072168", "address": "臺中市北區育德路 88 號 8 樓之 1", "clinicAddr": "彰化市南校街135 號", "clinic": "彰化基督教醫院", "husband": "黃勉書", "photo": null}, {"id": "p13", "name": "張毓芬", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0916184738", "address": "臺中市西屯區市政南二路 29-2 號", "clinicAddr": "臺中市清水區西寧路 81-1 號", "clinic": "吳內科診所", "husband": "吳友才", "photo": null}, {"id": "p14", "name": "張玉青", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0930818555", "address": "臺中市西屯區市政路 169 號 7 樓之 1", "clinicAddr": "臺中市西屯區福星路 2 之 1 號", "clinic": "何茂霖小兒科診所", "husband": "何茂霖", "photo": null}, {"id": "p15", "name": "蔡珮琳", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0931593491", "address": "臺中市西區大忠南街98號18樓之3", "clinicAddr": "臺中市西屯路二段101-5號", "clinic": "婦欣診所", "husband": "張寶霖", "photo": null}, {"id": "p16", "name": "陳春秀", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910150581", "address": "臺中市北區博館路12 號 4 樓之 2", "clinicAddr": "臺中市西屯區寧夏路199 號", "clinic": "全新生活診所", "husband": "馮尚淳", "photo": null}, {"id": "p17", "name": "李明鳳", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0928538234", "address": "臺中市南屯區大墩六街319 巷 55 號", "clinicAddr": "臺中市南屯區大墩六街319 巷 55 號", "clinic": "台中慈濟醫院婦產科", "husband": "賴朝宏", "photo": null}, {"id": "p18", "name": "徐鳳梅", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0935653215", "address": "臺中市國光路241 號", "clinicAddr": "臺中市國光路241 號", "clinic": "慶燿聯合診所", "husband": "林慶燿", "photo": null}, {"id": "p19", "name": "李美鳳", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910588629", "address": "臺中市南區南平路91號", "clinicAddr": "臺中市南區南平路91號", "clinic": "新安診所", "husband": "陳新志", "photo": null}, {"id": "p20", "name": "楊琇婷", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0930939885", "address": "臺中市南屯區大墩路463 號 5 樓之 6", "clinicAddr": "雲林縣斗六市永安路71 號", "clinic": "小太陽小兒科診所", "husband": "胡俊銘", "photo": null}, {"id": "p21", "name": "林芳如", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0960761680", "address": "臺中市北屯區軍福八路527 號", "clinicAddr": "臺中市東區進化路203 號", "clinic": "臺安醫院", "husband": "張志中", "photo": null}, {"id": "p22", "name": "林嘉莉", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0919660753", "address": "臺中市西屯區櫻城五街12 號", "clinicAddr": "臺中市西屯區弘孝路229 號", "clinic": "林煥洲復健科診所", "husband": "林煥洲", "photo": null}, {"id": "p23", "name": "姜錦燁", "group": "1", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932506341", "address": "臺中市西屯區上石路 181 巷 8 號 5 樓之 1", "clinicAddr": "臺中市西屯區河南路二段 4 18 號", "clinic": "林婦產科診所", "husband": "林文龍", "photo": null}, {"id": "p24", "name": "林明秀", "group": "2", "isLeader": true, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0972127727", "address": "台中市西屯區河南路三段", "clinicAddr": "彰化市彰南路二段27 號", "clinic": "祐幼小兒科", "husband": "王暉權", "photo": null}, {"id": "p25", "name": "林雅玲", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0952648090", "address": "臺中市西屯區河南路二段398 號", "clinicAddr": "臺中市西屯區河南路二段398 號", "clinic": "蔡眼科診所", "husband": "蔡振雄", "photo": null}, {"id": "p26", "name": "梁瑋雅", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910581607", "address": "臺中市南屯區大芳街58-7 號", "clinicAddr": "彰化縣彰化市中山路一段 526 號", "clinic": "彰化秀傳紀念醫院 急診部", "husband": "柯慧明", "photo": null}, {"id": "p27", "name": "陳敏卿", "group": "2", "isLeader": false, "officerRole": "會長", "isOfficerHead": true, "officerTitle": "會長", "phone": "0921913097", "address": "臺中市西區惠中路一段198 號17樓之 1", "clinicAddr": "臺中市西區三民路一段199 號", "clinic": "衛生福利部 台中醫院 院長", "husband": "黃元德", "photo": null}, {"id": "p28", "name": "許素娟", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932307696", "address": "南投縣草屯鎮和興三街24 號", "clinicAddr": "南投縣草屯鎮和興三街24 號", "clinic": "育英診所", "husband": "洪一敬", "photo": null}, {"id": "p29", "name": "林雅莉", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0916891515", "address": "臺中市北區永興街356-6 號14 樓", "clinicAddr": "臺中市北區進化北路265 號", "clinic": "許文俊小兒科診所", "husband": "許文俊", "photo": null}, {"id": "p30", "name": "楊千慧", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0930683801", "address": "臺中市北區英才路86 號", "clinicAddr": "臺中市北區武昌路86 號", "clinic": "佑生堂中醫診所", "husband": "黃進明", "photo": null}, {"id": "p31", "name": "曾惠君", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0958679221", "address": "臺中市南屯區公益路二段395 號 7 樓", "clinicAddr": "臺中市南屯區大業路93 號", "clinic": "賴東昇小兒科診所", "husband": "賴東昇", "photo": null}, {"id": "p32", "name": "王文櫻", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0912428854", "address": "臺中市清水區中山路126-2 號", "clinicAddr": "臺中市清水區中山路126-2 號", "clinic": "萬安診所", "husband": "吳展基", "photo": null}, {"id": "p33", "name": "簡美純", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932575471", "address": "臺中市台灣大道二段419 號", "clinicAddr": "南投縣草屯鎮虎山路122 號", "clinic": "保和牙醫診所", "husband": "洪宏德", "photo": null}, {"id": "p34", "name": "蕭珮欣", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0928907747", "address": "臺中市北區大德街13巷18 號", "clinicAddr": "臺中市北區雙十路一段16號2樓", "clinic": "康瑞診所", "husband": "尹德鈞", "photo": null}, {"id": "p35", "name": "賴慈如", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910419963", "address": "南投市營北路73 巷 26 號", "clinicAddr": "南投縣草屯鎮中正路567-3 號", "clinic": "匡美牙醫診所", "husband": "高志堅", "photo": null}, {"id": "p36", "name": "徐燕玫", "group": "2", "isLeader": false, "officerRole": "活動組", "isOfficerHead": false, "officerTitle": "", "phone": "0927233669", "address": "臺中市北區梅川西路三段193巷10號", "clinicAddr": "臺中市沙鹿區光華路113-1 號", "clinic": "李昭儀兒科診所", "husband": "李昭儀", "photo": null}, {"id": "p37", "name": "蔡怡菁", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0966375132", "address": "台中市西屯區福雅路213巷116號", "clinicAddr": "臺中市西屯區臺灣大道四段966號", "clinic": "澄清綜合醫院中港分院 泌尿外科", "husband": "石宏文", "photo": null}, {"id": "p38", "name": "張翠雅", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910217397", "address": "臺中市中區市府路16 號", "clinicAddr": "臺中市中區市府路16 號", "clinic": "烏日澄清醫院", "husband": "謝俊德", "photo": null}, {"id": "p39", "name": "張秀圓", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0928901711", "address": "臺中市北區漢口路四段36-40 號", "clinicAddr": "臺中市北屯區昌平路一段176 號", "clinic": "陳建州診所", "husband": "陳建州", "photo": null}, {"id": "p40", "name": "陳敏鈴", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0988205839", "address": "臺中市北屯區山西路三段192 號11 樓 9", "clinicAddr": "臺中市北屯區昌平路一段105 號5樓", "clinic": "宏懿復健科診所", "husband": "曾智宏", "photo": null}, {"id": "p41", "name": "湯昭容", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0921076615", "address": "臺中市西區五權一街7 號 3 樓", "clinicAddr": "", "clinic": "烏日林新醫院", "husband": "蔡仲明", "photo": null}, {"id": "p42", "name": "蔡佳玲", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0987126762", "address": "臺中市梧棲區中興路49 號", "clinicAddr": "臺中市梧棲區中興路49 號", "clinic": "忠港醫院", "husband": "卓瑞祈", "photo": null}, {"id": "p43", "name": "楊嵐欣", "group": "2", "isLeader": false, "officerRole": "文書組", "isOfficerHead": false, "officerTitle": "", "phone": "0933252866", "address": "臺中市南區三民西路347 號 11 樓", "clinicAddr": "臺中市南區建國北路一段110 號", "clinic": "中山醫大附醫", "husband": "王紹全", "photo": null}, {"id": "p44", "name": "魯碧珍", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932636218", "address": "臺中市梧棲區中和街81 號", "clinicAddr": "臺中市梧棲區中和街81 號", "clinic": "啟恩診所", "husband": "蔡國喜", "photo": null}, {"id": "p45", "name": "蔡明娟", "group": "2", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0955985588", "address": "台中市南屯區大墩11街510巷26號", "clinicAddr": "新竹縣竹北市興隆路一段199號", "clinic": "中國醫竹北分院-心臟血管外科", "husband": "楊文義", "photo": null}, {"id": "p46", "name": "張秋瑟", "group": "2", "isLeader": false, "officerRole": "財務組", "isOfficerHead": false, "officerTitle": "", "phone": "0910472030", "address": "臺中市市政北七路168號23樓之 1", "clinicAddr": "臺中市豐原區圓環東路 615 號", "clinic": "豐原趙內科診所", "husband": "趙振順", "photo": null}, {"id": "p47", "name": "陳敏翔", "group": "2", "isLeader": false, "officerRole": "財務組", "isOfficerHead": true, "officerTitle": "財務長", "phone": "0937690909", "address": "臺中市南屯區新富路526 號", "clinicAddr": "彰化縣秀水鄉埔崙村彰水路二段195號", "clinic": "宗生聯合診所", "husband": "鄭志紘", "photo": null}, {"id": "p48", "name": "李佳穎", "group": "3", "isLeader": true, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0928190220", "address": "台中市南屯區河南路四段431 號 5 樓之 2", "clinicAddr": "台中市西屯區大墩十八街83 號", "clinic": "佳立診所", "husband": "林毓宏", "photo": null}, {"id": "p49", "name": "劉蓁鴻", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0931617085", "address": "臺中市南屯區大墩十二街 608 號", "clinicAddr": "臺中市南屯區黎明路二段 1 52 號", "clinic": "愛貽診所", "husband": "林上河", "photo": null}, {"id": "p50", "name": "林子晴", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0983304123", "address": "臺中市西屯區市政路55 號 5 樓之 5", "clinicAddr": "", "clinic": "林新醫院", "husband": "林志豪", "photo": null}, {"id": "p51", "name": "李筱珍", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0923670371", "address": "臺中市西屯區市政路139 號 18 樓之 5", "clinicAddr": "臺中市西屯區弘孝路17 號 1 樓", "clinic": "加恩診所", "husband": "陳彥良", "photo": null}, {"id": "p52", "name": "林妤芝", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0955899288", "address": "臺中市文心路二段95 號10 樓之 2", "clinicAddr": "彰化縣二林鎮大成路一段135 號", "clinic": "陳立凱小兒科診所", "husband": "陳立凱", "photo": null}, {"id": "p53", "name": "高梅影", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932067964", "address": "臺中市西屯區福林路482 號 2 樓之 1", "clinicAddr": "臺中市大甲區大安港路351 號", "clinic": "佑安診所", "husband": "汪以進", "photo": null}, {"id": "p54", "name": "許惠微", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0920379616", "address": "臺中市西區向上路一段79 巷 6 號 4 樓", "clinicAddr": "臺中市東區臺中路67 號", "clinic": "懷恩診所", "husband": "曾露", "photo": null}, {"id": "p55", "name": "周郁文", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0935071249", "address": "臺中市清水區鎮南街41 號", "clinicAddr": "臺中市清水區鎮南街41 號", "clinic": "順風耳鼻喉科診所", "husband": "李俊昌", "photo": null}, {"id": "p56", "name": "余姿瑩", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0922797315", "address": "臺中市北區華美街二段78 號17樓之 1", "clinicAddr": "臺中市西屯區青海路一段112 號", "clinic": "漢諾威家醫科診所", "husband": "李彥明", "photo": null}, {"id": "p57", "name": "林秀湄", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0912652066", "address": "臺中市南屯區大墩路910 號", "clinicAddr": "臺中市南屯區大墩路910 號", "clinic": "大墩牙醫診所", "husband": "方懷榮", "photo": null}, {"id": "p58", "name": "林秀蓮", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0963173389", "address": "臺中市南屯區黎明路一段1110 號", "clinicAddr": "臺中市南屯區黎明路一段1110 號", "clinic": "偉宏診所", "husband": "何榮煌", "photo": null}, {"id": "p59", "name": "徐雲裳", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0922410094", "address": "臺中市南屯區文心南七路522 號", "clinicAddr": "雲林縣斗六市文化路61 號", "clinic": "蔡皮膚科診所", "husband": "蔡進益", "photo": null}, {"id": "p60", "name": "張淑惠", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0958158307", "address": "臺中市北區衛道四街15 號", "clinicAddr": "臺中市北區育德路2 號", "clinic": "中國醫藥大學附設醫院", "husband": "陳俊宏", "photo": null}, {"id": "p61", "name": "陳慧娟", "group": "3", "isLeader": false, "officerRole": "活動組", "isOfficerHead": false, "officerTitle": "", "phone": "0917280795", "address": "臺中市南屯區向心路35 號", "clinicAddr": "臺中市南屯區向心路35 號", "clinic": "蘇晉暉診所", "husband": "蘇晉暉", "photo": null}, {"id": "p62", "name": "周采鈺", "group": "3", "isLeader": false, "officerRole": "公益組", "isOfficerHead": true, "officerTitle": "公益長", "phone": "0922985849", "address": "臺中市北屯區軍福八路519 號", "clinicAddr": "", "clinic": "澄清醫院中港院區", "husband": "蔡秉衡", "photo": null}, {"id": "p63", "name": "陳宜里", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0986191899", "address": "臺中市大雅區學府路76 巷 25 號 3 樓", "clinicAddr": "臺中市大雅區學府路171 號", "clinic": "陳台祝診所", "husband": "陳台祝", "photo": null}, {"id": "p64", "name": "洪秀芬", "group": "3", "isLeader": false, "officerRole": "舞蹈組", "isOfficerHead": true, "officerTitle": "舞蹈長", "phone": "0910987300", "address": "臺中市西區忠勤街 12 號 5 樓 2", "clinicAddr": "臺中市西屯區黎明路三段 217 號", "clinic": "陳駿逸皮膚科診所", "husband": "翁國祥", "photo": null}, {"id": "p65", "name": "廖千慧", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0952777369", "address": "臺中市潭子區潭興路三段135 號", "clinicAddr": "臺中市潭子區潭興路三段135 號", "clinic": "歐承昌骨科診所", "husband": "歐承昌", "photo": null}, {"id": "p66", "name": "陳美秀", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0938903531", "address": "臺中市西屯區市政北ㄧ路367 號 5 樓", "clinicAddr": "臺中市南屯區黎明路二段362 號", "clinic": "永安診所", "husband": "張延亙", "photo": null}, {"id": "p67", "name": "田瀞文", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0955789558", "address": "臺中市西區公益路329 號", "clinicAddr": "臺中市南屯區南屯路二段527 號", "clinic": "呂耳鼻喉科診所", "husband": "呂泓", "photo": null}, {"id": "p68", "name": "饒欣秀", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0936870236", "address": "臺中市西屯區櫻城五街18 號", "clinicAddr": "彰化市南校街135 號", "clinic": "彰化基督教醫院", "husband": "楊良友", "photo": null}, {"id": "p69", "name": "王美足", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910502198", "address": "臺中市南屯區公益路二段185 號 13 樓之 7", "clinicAddr": "臺中市西屯區青海路一段65-2 號", "clinic": "吉安診所", "husband": "廖文鎮", "photo": null}, {"id": "p70", "name": "周幸嫻", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0922308300", "address": "臺中市南屯區大業路376-5 號", "clinicAddr": "彰化縣彰化市南瑤里13 鄰中山路一段 542 號", "clinic": "彰化秀傳紀念醫院 神經內科", "husband": "邱百誼", "photo": null}, {"id": "p71", "name": "黃琇華", "group": "3", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910507903", "address": "台中市北屯區軍榮三街169 號", "clinicAddr": "台中市潭子區豐興路一段88 號", "clinic": "台中慈濟醫院神經外科醫生", "husband": "張廸生", "photo": null}, {"id": "p72", "name": "卓美華", "group": "4", "isLeader": true, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932627601", "address": "臺中市西屯區大墩路917-1 號", "clinicAddr": "臺中市西屯區大墩路917-1 號", "clinic": "平安診所", "husband": "洪東曉", "photo": null}, {"id": "p73", "name": "黃秋琴", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0912043300", "address": "臺中市北屯區文心路三段431 號", "clinicAddr": "臺中市北屯區文心路三段431 號", "clinic": "博愛外科醫院", "husband": "曾振橿", "photo": null}, {"id": "p74", "name": "畢旭愛", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0926128346", "address": "臺中市西屯區惠中路二段35 號 5 樓之 2", "clinicAddr": "臺中市西屯區惠中路二段35 號 5 樓之 2", "clinic": "美加診所", "husband": "蔡時安", "photo": null}, {"id": "p75", "name": "陳美利", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0975590168", "address": "臺中市西屯區市政北一路28 號 14 樓之 2", "clinicAddr": "臺中市梧棲區臺灣大道八段699 號", "clinic": "童綜合醫院醫療部 副院長", "husband": "吳肇鑫", "photo": null}, {"id": "p76", "name": "黃小娟", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0916818448", "address": "臺中市漢口路二段27 巷 1 號 2 樓", "clinicAddr": "彰化縣鹿港鎮永安二路98 號", "clinic": "漢口牙醫診所", "husband": "陳進旺", "photo": null}, {"id": "p77", "name": "彭緩江", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0937769136", "address": "臺中市西屯區大墩二十街55 號 3 樓 1", "clinicAddr": "臺中市西屯區大墩二十街55 號 3 樓 1", "clinic": "仁愛診所", "husband": "林士芸", "photo": null}, {"id": "p78", "name": "陳惠敏", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0958494588", "address": "臺中市西屯區台灣大道四段1186 號 9 樓之 3", "clinicAddr": "臺中市梧棲區台灣大道八段699 號", "clinic": "童綜合醫院研發 副院長", "husband": "歐宴泉", "photo": null}, {"id": "p79", "name": "吳琦瀅", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0958351112", "address": "臺中市西屯區至善路57 號 6F 之 2", "clinicAddr": "彰化縣溪湖鎮彰水路三段202 號", "clinic": "林光維診所", "husband": "林光維", "photo": null}, {"id": "p80", "name": "陳雅芬", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0930751272", "address": "臺中市北區英才路157 巷 10 號", "clinicAddr": "彰化縣田中鎮中州路一段157 號", "clinic": "仁和醫院", "husband": "王聰仁", "photo": null}, {"id": "p81", "name": "施美后", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932560092", "address": "臺中市西屯區朝貴路238 號", "clinicAddr": "臺中市大里區中興路一段167-13 號", "clinic": "頂城中醫診所", "husband": "黃國全", "photo": null}, {"id": "p82", "name": "傅玉枝", "group": "4", "isLeader": false, "officerRole": "公益組", "isOfficerHead": false, "officerTitle": "", "phone": "0920860909", "address": "臺中市南屯區文心路一段 336 號 11 樓之 1", "clinicAddr": "彰化縣伸港鄉忠孝路30 號", "clinic": "伸港忠孝醫院", "husband": "李德湘", "photo": null}, {"id": "p83", "name": "謝翡珍", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0935838457", "address": "臺中市南屯區文心南三路408 號 10 樓之 2", "clinicAddr": "臺中市西屯區惠中路一段 88 號 9 樓", "clinic": "禾馨宜蘊生殖中心", "husband": "吳成玄", "photo": null}, {"id": "p84", "name": "張鈴姿", "group": "4", "isLeader": false, "officerRole": "文書組", "isOfficerHead": true, "officerTitle": "文書長", "phone": "0931505030", "address": "臺中市南屯區大墩十二街781-1 號", "clinicAddr": "", "clinic": "澄清醫院中港院區", "husband": "黃旭輝", "photo": null}, {"id": "p85", "name": "劉美玲", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0912708289", "address": "臺中市南區高工路258 號", "clinicAddr": "臺中市南區高工路258 號", "clinic": "李啟澤診所", "husband": "李啟澤", "photo": null}, {"id": "p86", "name": "林湘婷", "group": "4", "isLeader": false, "officerRole": "公益組", "isOfficerHead": false, "officerTitle": "", "phone": "0958892221", "address": "臺中市北區山西路二段63 號", "clinicAddr": "臺中市北區太原路一段474 號", "clinic": "詹益忠身心醫學診所", "husband": "詹益忠", "photo": null}, {"id": "p87", "name": "陳寀逸", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0963297777", "address": "台中市西屯區文心路二段95號34樓之 2", "clinicAddr": "台中市霧峰區萊園路六之一號", "clinic": "陳儀崇診所", "husband": "陳儀崇", "photo": null}, {"id": "p88", "name": "吳琳潔", "group": "4", "isLeader": false, "officerRole": "公益組", "isOfficerHead": false, "officerTitle": "", "phone": "0921771933", "address": "臺中市北屯區景賢南二路120 號", "clinicAddr": "臺中市東區十甲路403 號", "clinic": "十甲牙醫診所", "husband": "陳福裕", "photo": null}, {"id": "p89", "name": "謝嘉玲", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0976060682", "address": "台中市北區太原路二段88號12樓", "clinicAddr": "台中市太平區中山路三段2之8號", "clinic": "張力元皮膚科診所", "husband": "張力元", "photo": null}, {"id": "p90", "name": "李華蘭", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0921373532", "address": "臺中市西屯區市政路60 號 9C", "clinicAddr": "臺中市南屯區大進街449 號", "clinic": "大新婦產科診所", "husband": "謝溫國", "photo": null}, {"id": "p91", "name": "秦佩琳", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0922280355", "address": "臺中市南屯 文心南九路 169 號 16 樓", "clinicAddr": "臺中市大里區塗城路864 號", "clinic": "楊文澤小兒科診所", "husband": "楊文澤", "photo": null}, {"id": "p92", "name": "楊    琳", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0955974658", "address": "臺中市西區五權西一街123 號 9 樓", "clinicAddr": "臺中市北屯區景賢路210 號", "clinic": "郭大添骨科診所", "husband": "郭大添", "photo": null}, {"id": "p93", "name": "陳孟如", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0935393991", "address": "臺中市惠民路29 號 5 樓", "clinicAddr": "臺中市南屯區大墩路815 號", "clinic": "林文豹小兒科診所", "husband": "林文豹", "photo": null}, {"id": "p94", "name": "葉惠英", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "939516786", "address": "台中市西區忠仁街71號", "clinicAddr": "台中市太平區永平路一段9號", "clinic": "長安醫院-小兒科", "husband": "陳敏恭", "photo": null}, {"id": "p95", "name": "蔡梨玲", "group": "4", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "931616053", "address": "台中市南屯區惠文路676號", "clinicAddr": "台中市南屯區大墩路508號", "clinic": "董建宗小兒科診所", "husband": "董建宗", "photo": null}, {"id": "p96", "name": "李佩陵", "group": "5", "isLeader": true, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0911988887", "address": "台中市南屯區東興路三段161 號 1 樓", "clinicAddr": "台中市南屯區東興路三段161 號 1 樓", "clinic": "潘世強眼科診所", "husband": "潘世強", "photo": null}, {"id": "p97", "name": "楊素玲", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0921325338", "address": "台中市向上南路一段166 號 5 樓", "clinicAddr": "臺中市南區建國北路一段 110 號", "clinic": "中山醫學大學醫學院院長", "husband": "葉兆斌", "photo": null}, {"id": "p98", "name": "吳芬娥", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0936999056", "address": "臺中市西區台灣大道二段 239 號 5 樓", "clinicAddr": "臺中市西區台灣大道二段 239 號 5 樓", "clinic": "誠美學診所", "husband": "林孟羲", "photo": null}, {"id": "p99", "name": "張瑩慧", "group": "5", "isLeader": false, "officerRole": "副會長", "isOfficerHead": true, "officerTitle": "副會長", "phone": "0921041457", "address": "407臺中市西屯區龍門一街349之3號", "clinicAddr": "407臺中市西屯區逢甲路162之2號", "clinic": "陳炯安牙醫聯合診所", "husband": "陳炯安", "photo": null}, {"id": "p100", "name": "林春雅", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0920439248", "address": "臺中市西屯區福安路55 巷 3 號 21 樓之 3", "clinicAddr": "臺中市西屯區福順路325 號", "clinic": "百合中醫診所", "husband": "鍾煒篪", "photo": null}, {"id": "p101", "name": "劉秀琴", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0932633402", "address": "臺中市北區青島路三段 132 號八樓之 6", "clinicAddr": "臺中市龍井區新興路 39 之 1 號", "clinic": "杰昀牙醫診所", "husband": "李建慧", "photo": null}, {"id": "p102", "name": "游春淑", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0921762826", "address": "臺中市北屯區太原路三段105 號 7 樓", "clinicAddr": "南投縣埔里鎮北辰街1 號", "clinic": "詹診所", "husband": "詹孟昌", "photo": null}, {"id": "p103", "name": "成維廉", "group": "5", "isLeader": false, "officerRole": "活動組", "isOfficerHead": false, "officerTitle": "", "phone": "0906200002", "address": "臺中市西屯區龍富 22 路 59 號 12 樓", "clinicAddr": "臺中市北區中華路二段115 號", "clinic": "宏宜牙醫診所", "husband": "賴正宏", "photo": null}, {"id": "p104", "name": "王秀丞", "group": "5", "isLeader": false, "officerRole": "文書組", "isOfficerHead": false, "officerTitle": "", "phone": "0938108188", "address": "臺中市府會園道1 號 5 樓之二", "clinicAddr": "臺中市南屯區大進街449 號", "clinic": "大新婦產科診所", "husband": "陳志宏", "photo": null}, {"id": "p105", "name": "詹月華", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0935302402", "address": "臺中市北屯區崇德路三段1002 巷 2 弄 36 號", "clinicAddr": "", "clinic": "中國醫大胸腔 內科", "husband": "夏德椿", "photo": null}, {"id": "p106", "name": "劉佳音", "group": "5", "isLeader": false, "officerRole": "文書組", "isOfficerHead": false, "officerTitle": "", "phone": "0935705410", "address": "臺中市南屯區大墩五街61 號", "clinicAddr": "臺中市南屯區永春東路1028 號", "clinic": "佑安牙醫診所", "husband": "周亮禮", "photo": null}, {"id": "p107", "name": "曾季姍", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0939599088", "address": "臺中市大雅區神林南路175 號", "clinicAddr": "臺中市大雅區神林南路175 號", "clinic": "黃骨科外科診所", "husband": "黃介宏", "photo": null}, {"id": "p108", "name": "林淑玉", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0921333886", "address": "臺中市西屯區市政路169 號 4 樓之 1", "clinicAddr": "臺中市北區育德路2 號", "clinic": "中國醫藥大學附設醫院", "husband": "葉聯舜", "photo": null}, {"id": "p109", "name": "林美鳳", "group": "5", "isLeader": false, "officerRole": "活動組", "isOfficerHead": false, "officerTitle": "", "phone": "0922455753", "address": "臺中市西屯區台灣大道三段389 號 3 樓之 6", "clinicAddr": "彰化縣溪湖鎮二溪路一段178 號", "clinic": "徐泰椿診所", "husband": "徐泰椿", "photo": null}, {"id": "p110", "name": "劉慧蘭", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0958901651", "address": "臺中市北區英才路 386 號 18 樓之 5", "clinicAddr": "臺中市南屯區惠中路三段 3 6 號", "clinic": "林新醫院 急診部主任醫師", "husband": "許文樞", "photo": null}, {"id": "p111", "name": "林純玲", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0933537174", "address": "", "clinicAddr": "臺中市南區復興路二段100號", "clinic": "陳豪江診所", "husband": "陳豪江", "photo": null}, {"id": "p112", "name": "孟憲瑜", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0936972126", "address": "臺中市南屯區黎明路一段1116 號", "clinicAddr": "臺中市南屯區黎明路一段1116 號", "clinic": "開宗眼科診所", "husband": "伍開宗", "photo": null}, {"id": "p113", "name": "林惠貞", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0910643301", "address": "臺中市五權西路一段166 號 4 樓", "clinicAddr": "南投縣竹山鎮雲林路59 號", "clinic": "益川診所", "husband": "張評迪", "photo": null}, {"id": "p114", "name": "楊翠娥", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0926950789", "address": "臺中市南屯區惠文路 7 07 巷 8 之 2 號", "clinicAddr": "臺中市南屯區大業路 2 36 之 1 號", "clinic": "伊思美整形外科診所", "husband": "李世一", "photo": null}, {"id": "p115", "name": "陳姵容", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0958905881", "address": "臺中市西屯區青海路二段188 號 15 樓之 7", "clinicAddr": "臺中市大雅區民生路一段59 號", "clinic": "李大東皮膚科診所", "husband": "李大東", "photo": null}, {"id": "p116", "name": "李淑貞", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0931520500", "address": "臺中市金山路18 3 號 4 樓", "clinicAddr": "臺中市金山路18 3 號 2 樓", "clinic": "吳及時皮膚科診所", "husband": "吳及時", "photo": null}, {"id": "p117", "name": "湯美霞", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0920595576", "address": "臺中市西區中華路一段1 號 5 樓之 7", "clinicAddr": "臺中市霧峰區中正路1123 號", "clinic": "華信牙醫診所", "husband": "廖守鋼", "photo": null}, {"id": "p118", "name": "張雅如", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0963105499", "address": "台中市北屯區昌平東五路422號", "clinicAddr": "彰化縣和美鎮道周路425號", "clinic": "沐禾牙醫", "husband": "賴宣方", "photo": null}, {"id": "p119", "name": "蔡彩柔", "group": "5", "isLeader": false, "officerRole": "", "isOfficerHead": false, "officerTitle": "", "phone": "0928863815", "address": "台中市西屯區台灣大道四段1186號18樓之一", "clinicAddr": "大雅", "clinic": "長安診所", "husband": "呂國樑", "photo": null}];
+let events = [{"id": "ev0", "name": "專題演講：詹仕沂律師", "date": "2026-01-20", "desc": "把愛留給最愛，守護家族和諧—財富傳承與資產保全的關鍵智慧", "place": "", "time": ""}, {"id": "ev1", "name": "專題演講：鄭又腆博士", "date": "2026-02-24", "desc": "2026勞基法新法令上路，醫療院所因應之道", "place": "", "time": ""}, {"id": "ev2", "name": "專題演講", "date": "2026-03-17", "desc": "", "place": "", "time": ""}, {"id": "ev3", "name": "一日遊", "date": "2026-04-21", "desc": "", "place": "", "time": ""}, {"id": "ev4", "name": "母親節活動", "date": "2026-05-19", "desc": "", "place": "", "time": ""}, {"id": "ev5", "name": "端午活動", "date": "2026-06-16", "desc": "", "place": "", "time": ""}, {"id": "ev6", "name": "青春歌舞秀", "date": "2026-09-08", "desc": "", "place": "", "time": ""}, {"id": "ev7", "name": "專題演講(提名)", "date": "2026-10-20", "desc": "", "place": "", "time": ""}, {"id": "ev8", "name": "專題演講(投票)", "date": "2026-11-17", "desc": "", "place": "", "time": ""}, {"id": "ev9", "name": "12月交接典禮", "date": "2026-12-01", "desc": "", "place": "", "time": ""}];
+
+/* ════════════ CONFIG ════════════ */
+const GC={'1':'#4e7d62','2':'#6868a0','3':'#b07260','4':'#3e6e90','5':'#987820'};
+const GN={'1':'第一組','2':'第二組','3':'第三組','4':'第四組','5':'第五組'};
+const MEN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const MOZH=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+const WK=['日','一','二','三','四','五','六'];
+
+const OGRPS=[
+  {role:'會長',   label:'會　長',   c:'#2e1850',g:'linear-gradient(145deg,#1a0838,#3c2068)',chip:'#3c2068',title:'會長'},
+  {role:'副會長', label:'副 會 長', c:'#3a1848',g:'linear-gradient(145deg,#200830,#502060)',chip:'#502060',title:'副會長'},
+  {role:'財務組', label:'財 務 組', c:'#601040',g:'linear-gradient(145deg,#400830,#842058)',chip:'#842058',title:'財務長'},
+  {role:'活動組', label:'活 動 組', c:'#5a2070',g:'linear-gradient(145deg,#360848,#7a3090)',chip:'#7a3090',title:'活動長'},
+  {role:'公益組', label:'公 益 組', c:'#802050',g:'linear-gradient(145deg,#601038,#a03068)',chip:'#a03068',title:'公益長'},
+  {role:'文書組', label:'文 書 組', c:'#482878',g:'linear-gradient(145deg,#280850,#6038a0)',chip:'#6038a0',title:'文書長'},
+  {role:'舞蹈組', label:'舞 蹈 組', c:'#904060',g:'linear-gradient(145deg,#602040,#c06080)',chip:'#c06080',title:'舞蹈長'},
+];
+
+let curP=null, curG='all', calY, calMo, selDate=null;
+let editId=null, editEvId=null, confCb=null;
+const $=id=>document.getElementById(id);
+
+/* ════════════ FIREBASE ════════════ */
+const FB_CFG = {
+  apiKey: "AIzaSyDYTTgtYiGFLrQnyPqoQZ247Zsa6qvcOSw",
+  authDomain: "mulan520-6bc7a.firebaseapp.com",
+  projectId: "mulan520-6bc7a",
+  storageBucket: "mulan520-6bc7a.firebasestorage.app",
+  messagingSenderId: "823981889164",
+  appId: "1:823981889164:web:dcf3504dfec229b0e64da9"
+};
+
+let fbApp, db;
+function initFirebase(){
+  try{
+    fbApp = firebase.initializeApp(FB_CFG);
+    db = firebase.firestore();
+    console.log('Firebase OK');
+    return true;
+  }catch(e){
+    console.warn('Firebase init failed:',e);
+    return false;
+  }
+}
+
+function setSy(){$('sdot').className='sdot sy';$('stxt').textContent='同步中…'}
+function setOn(t){$('sdot').className='sdot';$('stxt').textContent='已同步 · '+(t||'剛才')+'更新'}
+function setOff(){$('sdot').className='sdot off';$('stxt').textContent='離線模式 · 資料暫存本機'}
+
+/* ── 儲存單一成員照片 ── */
+async function persistPerson(personId){
+  if(!db){ console.warn('no db'); return; }
+  const p=people.find(x=>x.id===personId);
+  if(!p){ console.warn('person not found',personId); return; }
+  try{
+    // Store photo separately to keep people doc small
+    const {photo, ...personData} = p;
+    await db.collection('people').doc(personId).set(personData);
+    if(photo){
+      await db.collection('photos').doc(personId).set({photo, ts: Date.now()});
+    }
+    console.log('saved person+photo:', personId);
+  }catch(e){ console.warn('persistPerson error',e); }
+}
+
+/* ── 儲存所有資料（不含照片）── */
+async function persist(){
+  setSy();
+  if(!db){ setOff(); updateCounts(); return; }
+  try{
+    // Split into batches of 100 to be safe
+    const chunks=[];
+    for(let i=0;i<people.length;i+=100) chunks.push(people.slice(i,i+100));
+    for(const chunk of chunks){
+      const batch=db.batch();
+      chunk.forEach(p=>{
+        const {photo,...pd}=p;
+        batch.set(db.collection('people').doc(p.id), pd);
+      });
+      await batch.commit();
+    }
+    await db.collection('data').doc('events').set({list:events, ts:Date.now()});
+    setOn(new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){
+    console.warn('persist error',e);
+    setOff();
+  }
+  updateCounts();
+}
+
+/* ── 讀取所有資料 ── */
+async function loadCloud(){
+  if(!db){ setOff(); return; }
+  try{
+    setSy();
+    const [psnap, edoc, photoSnap] = await Promise.all([
+      db.collection('people').get(),
+      db.collection('data').doc('events').get(),
+      db.collection('photos').get(),
+    ]);
+    // Build photo map
+    const photoMap={};
+    photoSnap.forEach(doc=>{ photoMap[doc.id]=doc.data().photo; });
+    console.log('Photos in Firebase:', photoSnap.size);
+    // Load people
+    if(!psnap.empty){
+      console.log('People in Firebase:', psnap.size);
+      const loaded=[];
+      psnap.forEach(doc=>{
+        const d=doc.data();
+        d.photo = photoMap[doc.id]||null;
+        loaded.push(d);
+      });
+      people=people.map(orig=>{
+        const found=loaded.find(x=>x.id===orig.id);
+        return found ? {...orig,...found} : orig;
+      });
+    } else {
+      console.warn('No people in Firebase yet - using default data');
+      // Still apply photos to default people
+      people=people.map(p=>({...p, photo: photoMap[p.id]||null}));
+    }
+    if(edoc.exists && edoc.data().list) events=edoc.data().list;
+    setOn();
+  }catch(e){
+    console.warn('loadCloud error',e);
+    setOff();
+  }
+}
+
+async function doSync(){
+  setSy(); await loadCloud();
+  renderO();renderM(getFilt());renderCal();renderEvents();renderMgt();updateCounts();
+  toast('同步完成 ✓');
+}
+
+/* ── 強制上傳所有資料到 Firebase（含照片）── */
+async function forceUpload(){
+  if(!db){toast('Firebase 未連線');return;}
+  setSy();
+  toast('上傳中，請稍候…');
+  try{
+    // Upload all people WITH photos
+    for(const p of people){
+      const {photo,...pd}=p;
+      await db.collection('people').doc(p.id).set(pd);
+      if(photo) await db.collection('photos').doc(p.id).set({photo, ts:Date.now()});
+    }
+    await db.collection('data').doc('events').set({list:events, ts:Date.now()});
+    setOn(new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));
+    toast('全部資料已上傳到 Firebase ✓');
+  }catch(e){
+    console.error('forceUpload error',e);
+    toast('上傳失敗：'+e.message);
+    setOff();
+  }
+}
+
+function updateCounts(){
+  $('hOC').textContent=people.filter(p=>p.officerRole).length;
+  $('hMC').textContent=people.filter(p=>p.group).length;
+  $('evInfo').textContent='共 '+events.length+' 個活動';
+}
+
+/* ════════════ NAVIGATION ════════════ */
+function switchPg(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  $('pg-'+id).classList.add('on');el.classList.add('on');
+  if(id==='manage')renderMgt();
+}
+function onFab(){
+  const pg=document.querySelector('.pg.on')?.id;
+  if(pg==='pg-calendar')openEv(null);else openEdit(null);
+}
+
+/* ════════════ OFFICERS ════════════ */
+function grpCfg(role){return OGRPS.find(g=>g.role===role)||{c:'#384048',g:'linear-gradient(145deg,#202830,#404858)',chip:'#404858',title:'幹部',label:'其他幹部'};}
+
+function renderO(){
+  let html='';
+  OGRPS.forEach(grp=>{
+    const items=people.filter(p=>p.officerRole===grp.role);
+    if(!items.length)return;
+    const head=items.find(p=>p.isOfficerHead);
+    const sorted=[...items].sort((a,b)=>{
+      const rank=p=>p.isOfficerHead?0:p.isLeader?1:2;
+      return rank(a)-rank(b);
+    });
+    html+=`<div class="osec">
+      <div class="osec-banner">
+        <div class="osec-stripe" style="background:${grp.g}"></div>
+        <div class="osec-inner">
+          <span class="osec-title" style="color:${grp.c}">${grp.label}</span>
+          <div class="osec-right">
+            ${head?`<span class="head-chip" style="background:${grp.chip}">★ ${grp.title}：${head.name}</span>`:''}
+            <span class="osec-cnt">${items.length}人</span>
+          </div>
+        </div>
+      </div>
+      <div class="ogrid">${sorted.map(p=>ocHTML(p,grp)).join('')}</div>
+    </div>`;
+  });
+  const known=new Set(OGRPS.map(g=>g.role));
+  const rest=people.filter(p=>p.officerRole&&!known.has(p.officerRole));
+  if(rest.length){
+    const dg=grpCfg('__other__');dg.label='其他幹部';
+    html+=`<div class="osec"><div class="osec-banner"><div class="osec-stripe" style="background:${dg.g}"></div><div class="osec-inner"><span class="osec-title" style="color:${dg.c}">${dg.label}</span><span class="osec-cnt">${rest.length}人</span></div></div><div class="ogrid">${rest.map(p=>ocHTML(p,dg)).join('')}</div></div>`;
+  }
+  $('oSecs').innerHTML=html||'<div class="empty">查無結果</div>';
+}
+
+function ocHTML(p,grp){
+  const H=p.isOfficerHead;
+  const tags=[];
+  if(H&&grp.title)tags.push(`<span class="htag" style="background:${grp.chip}">★ ${grp.title}</span>`);
+  if(p.isLeader)tags.push(`<span class="htag" style="background:var(--gold-d)">👑 組長</span>`);
+  return `<div class="ocard${H?' head':''}" onclick="openDet('${p.id}')" ${H?`style="border-color:${grp.c}44"`:''}>\
+<style>.ocard${H?'.head':''}[onclick*="${p.id}"]::before,.ocard${H?'.head':''}[onclick*="${p.id}"]::after{background:${grp.g}}</style>
+    <div class="ophw" onclick="event.stopPropagation();openLb(${JSON.stringify(p.photo)},${JSON.stringify(p.name)})" style="cursor:${p.photo?'zoom-in':'default'}">
+      <div class="oph" ${H?`style="border-color:${grp.c}66"`:''}>${p.photo?`<img src="${p.photo}" alt="${p.name}">`:'🌸'}</div>
+      <div class="phring" ${H?`style="background:linear-gradient(var(--sur),var(--sur)) padding-box,${grp.g} border-box"`:''}></div>
+      <div class="phup">📷</div>
+    </div>
+    ${tags.length?`<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:9px;align-items:center">${tags.join('')}</div>`:''}
+    <div class="oname">${p.name}</div>
+    ${p.husband?`<div class="ogrpbadge" style="margin-bottom:4px">👤 ${p.husband}</div>`:''}
+    ${p.group?`<div class="ogrpbadge" style="color:${GC[p.group]};font-weight:500">◆ ${GN[p.group]}</div>`:''}
+    <a class="otel" href="tel:${p.phone}" onclick="event.stopPropagation()" style="color:${grp.c};background:${grp.c}10;border-color:${grp.c}33">☎ ${fp(p.phone)}</a>
+  </div>`;
+}
+
+function matchQ(p,q){
+  return [p.name,p.officerRole,p.husband,p.clinic,p.clinicAddr,p.address,p.phone,GN[p.group]]
+    .some(v=>v&&v.includes(q));
+}
+function filterO(q){
+  if(!q){renderO();return}
+  const fl=people.filter(p=>p.officerRole&&matchQ(p,q));
+  let html='';
+  OGRPS.forEach(grp=>{
+    const items=fl.filter(p=>p.officerRole===grp.role);
+    if(items.length)html+=`<div class="osec"><div class="ogrid">${items.map(p=>ocHTML(p,grp)).join('')}</div></div>`;
+  });
+  $('oSecs').innerHTML=html||'<div class="empty">查無結果</div>';
+}
+
+/* ════════════ MEMBERS ════════════ */
+function getFilt(){return curG==='all'?people.filter(p=>p.group):people.filter(p=>p.group===curG)}
+
+function renderM(list){
+  // Sort: group leader first, then officers, then rest
+  const sorted=[...list].sort((a,b)=>{
+    const rank=p=>p.isLeader?0:p.officerRole?1:2;
+    return rank(a)-rank(b);
+  });
+  const total=getFilt().length;
+  $('mInfo').textContent=`共 ${total} 位${curG==='all'?'會員':GN[curG]+'組員'}`;
+  const c=$('ml');
+  if(!sorted.length){c.innerHTML='<div class="empty">查無結果</div>';return}
+  c.innerHTML=sorted.map(p=>{
+    const grp=grpCfg(p.officerRole);
+    const oTitle=p.isOfficerHead&&p.officerRole?grp.title:p.officerRole;
+    return `<div class="mrow" data-g="${p.group}" onclick="openDet('${p.id}')">
+      <div class="mava" onclick="event.stopPropagation();openLb(p.photo,p.name)" style="cursor:${p.photo?'zoom-in':'default'}">
+        ${p.photo?`<img src="${p.photo}" alt="${p.name}">`:'🌸'}
+        <div class="phup" style="border-radius:50%;font-size:13px">📷</div>
+      </div>
+      <div class="minfo">
+        <div class="mname">${p.name}</div>
+        <div class="mbadges">
+          <span class="mbadge grp" style="background:${GC[p.group]}">${GN[p.group]}</span>
+          ${p.officerRole?`<span class="mbadge ofr">${oTitle}</span>`:''}
+          ${p.isLeader?'<span class="mbadge ldr">👑 組長</span>':''}
+        </div>
+        <div class="msub">📞 ${fp(p.phone)}${p.husband?' · 先生：'+p.husband:''}</div>
+      </div>
+      <div class="mbtns">
+        <button class="mbtn c" onclick="event.stopPropagation();tel('${p.phone}')" title="撥打">☎</button>
+        <button class="mbtn m" onclick="event.stopPropagation();gmap('${(p.address||'').replace(/'/g,"\\'")}')">🏠</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function switchG(g,el){
+  document.querySelectorAll('.gp').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');curG=g;
+  const fl=getFilt();
+  $('gtitle').textContent=g==='all'?'Members · 全體會員':(GN[g]+' · '+fl.length+'人');
+  renderM(fl);$('msrch').value='';
+}
+function filterM(q){renderM(q?getFilt().filter(p=>matchQ(p,q)):getFilt())}
+
+/* ════════════ DETAIL ════════════ */
+function canUploadPhoto(personId){
+  if(!currentUser)return false;
+  if(currentUser.isAdmin)return true;          // 幹部可上傳所有人
+  return currentUser.id===personId;            // 一般會員只能上傳自己
+}
+
+function openDet(id){
+  const p=people.find(x=>x.id===id);if(!p)return;
+  curP=p; // always use live reference
+  const grp=grpCfg(p.officerRole);
+  const canUpload=canUploadPhoto(id);
+  $('detTtl').textContent=p.name+' · 個人頁面';
+  $('detPh').innerHTML=p.photo?`<img src="${p.photo}" alt="${p.name}">`:'🌸';
+  $('detPhUp').textContent=p.photo?'🔍':(canUpload?'📷':'');
+  $('detOv').querySelector('.dphw').style.cursor=p.photo?'zoom-in':(canUpload?'pointer':'default');
+  $('detPhHint').style.display=canUpload?'flex':'none';
+  $('detName').textContent=p.name;
+  let rb='';
+  if(p.officerRole){const t=p.isOfficerHead?grp.title:p.officerRole;rb+=`<span class="drole of">♛ ${t}</span>`;}
+  if(p.isLeader)rb+=`<span class="drole ldr">👑 組長</span>`;
+  if(p.group){const gc=GC[p.group];rb+=`<span class="drole grp" style="color:${gc};border-color:${gc}66;background:${gc}18">${GN[p.group]}</span>`;}
+  $('detRoles').innerHTML=rb;
+  $('detHus').textContent=p.husband||'—';
+  $('detCl').textContent=p.clinic||'—';
+  const pa=$('detP');pa.textContent=fp(p.phone);pa.href=p.phone?`tel:${p.phone}`:'#';
+  $('detA').textContent=p.address||'—';
+  $('detCA').textContent=p.clinicAddr||'—';
+  $('daCall').onclick=()=>tel(p.phone);
+  $('daMap').onclick=()=>{gmap(p.clinicAddr||p.address)};
+  $('detOv').classList.add('on');
+}
+
+/* ════════════ PHOTO ════════════ */
+let phTgt=null;
+function pickPh(){phTgt=curP?.id;$('phIn').click()}
+function detPhClick(){
+  if(curP?.photo) openLb(curP.photo, curP.name);
+  else if(canUploadPhoto(curP?.id)) pickPh();
+}
+function inlinePh(id){phTgt=id;$('phIn').click()}
+function onPhCh(ev){
+  const f=ev.target.files[0];if(!f)return;
+  rf(f,url=>openCropper(url,'person'));
+  ev.target.value='';
+}
+function rf(f,cb){const r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(f)}
+
+/* ════ CROPPER ════ */
+/* ════ CROPPER ENGINE ════ */
+let cropMode='',cropNatW=0,cropNatH=0,cropOffX=0,cropOffY=0,cropScale=1;
+const CROP_OUT=400;
+
+function openCropper(src,mode){
+  cropMode=mode;
+  cropOffX=0;cropOffY=0;cropScale=1;
+  const img=new Image();
+  img.onload=()=>{
+    cropNatW=img.naturalWidth;cropNatH=img.naturalHeight;
+    const ci=$('cropImg');
+    ci.src=src;
+    ci.onload=null;
+    $('cropZoom').value=1;$('cropX').value=0;$('cropY').value=0;
+    $('cropOv').classList.add('on');
+    document.body.style.overflow='hidden';
+    updateCrop();
+  };
+  img.onerror=()=>toast('無法載入照片，請重試');
+  img.src=src;
+}
+
+function updateCrop(){
+  const z=parseFloat($('cropZoom').value);
+  const x=parseInt($('cropX').value);
+  const y=parseInt($('cropY').value);
+  cropScale=z; cropOffX=x; cropOffY=y;
+  $('cropImg').style.transform=`translate(${x}px,${y}px) scale(${z})`;
+}
+
+function cancelCrop(){
+  $('cropOv').classList.remove('on');
+  document.body.style.overflow='';
+  cropMode='';
+}
+
+async function confirmCrop(){
+  const img=$('cropImg');
+  if(!img.complete||!img.naturalWidth){toast('請稍候照片載入完成');return;}
+
+  // Use the CSS transform values to compute what's visible in the circle
+  // Stage dimensions
+  const stage=$('cropStage');
+  const sw=stage.offsetWidth, sh=stage.offsetHeight;
+  const r=Math.min(sw,sh)*0.4; // circle radius in stage px
+
+  // Image displayed size (object-fit: contain equivalent)
+  const fitScale=Math.min(sw/cropNatW, sh/cropNatH);
+  const dispW=cropNatW*fitScale*cropScale;
+  const dispH=cropNatH*fitScale*cropScale;
+
+  // Image center in stage coords (stage center + offsets)
+  const imgCx=sw/2 + cropOffX;
+  const imgCy=sh/2 + cropOffY;
+
+  // Circle center is stage center
+  const circCx=sw/2, circCy=sh/2;
+
+  // Map circle center back to image pixel coords
+  const imgPixX=(circCx - imgCx + dispW/2) / dispW * cropNatW;
+  const imgPixY=(circCy - imgCy + dispH/2) / dispH * cropNatH;
+
+  // Radius in original image pixels
+  const srcR = r / (fitScale*cropScale);
+
+  const cv=document.createElement('canvas');
+  cv.width=CROP_OUT; cv.height=CROP_OUT;
+  const ctx=cv.getContext('2d');
+  ctx.beginPath();
+  ctx.arc(CROP_OUT/2,CROP_OUT/2,CROP_OUT/2,0,Math.PI*2);
+  ctx.clip();
+
+  ctx.drawImage(img,
+    imgPixX-srcR, imgPixY-srcR, srcR*2, srcR*2,
+    0, 0, CROP_OUT, CROP_OUT
+  );
+
+  const url=cv.toDataURL('image/jpeg',0.82);
+  $('cropOv').classList.remove('on');
+  document.body.style.overflow='';
+
+  if(cropMode==='person'){
+    // 1. Update people array
+    const p=people.find(x=>x.id===phTgt);
+    if(!p){toast('找不到成員');return;}
+    p.photo=url;
+    // 2. Update curP reference so detail modal shows new photo
+    if(curP?.id===phTgt){
+      curP=p;
+      $('detPh').innerHTML=`<img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+      $('detPhUp').textContent='🔍';
+      $('detOv').querySelector('.dphw').style.cursor='zoom-in';
+    }
+    // 3. Re-render all views
+    renderO();
+    renderM(getFilt());
+    re();
+    // 4. Save to Firebase (just this person, with photo included)
+    persistPerson(phTgt);
+    toast('照片已更新 ✓');
+  }else{
+    editPhData=url;
+    $('editPh').innerHTML=`<img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    toast('照片已裁切，儲存後生效 ✓');
+  }
+}
+
+// ── drag & pinch ──
+(function(){
+  let drag=false,lx=0,ly=0,initDist=0,initZoom=1;
+  const gp=e=>e.touches?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};
+  function onStart(e){
+    if(e.touches&&e.touches.length===2){
+      initDist=Math.hypot(e.touches[1].clientX-e.touches[0].clientX,e.touches[1].clientY-e.touches[0].clientY);
+      initZoom=parseFloat($('cropZoom').value);
+      drag=false;return;
+    }
+    drag=true;const p=gp(e);lx=p.x;ly=p.y;
+    if(e.cancelable)e.preventDefault();
+  }
+  function onMove(e){
+    if(e.touches&&e.touches.length===2){
+      const d=Math.hypot(e.touches[1].clientX-e.touches[0].clientX,e.touches[1].clientY-e.touches[0].clientY);
+      $('cropZoom').value=Math.max(0.5,Math.min(4,initZoom*(d/initDist)));
+      updateCrop();return;
+    }
+    if(!drag)return;
+    const p=gp(e);
+    const xEl=$('cropX'),yEl=$('cropY');
+    xEl.value=Math.max(-200,Math.min(200,parseInt(xEl.value)+(p.x-lx)));
+    yEl.value=Math.max(-200,Math.min(200,parseInt(yEl.value)+(p.y-ly)));
+    lx=p.x;ly=p.y;
+    updateCrop();
+    if(e.cancelable)e.preventDefault();
+  }
+  function onEnd(){drag=false;}
+  function onWheel(e){
+    e.preventDefault();
+    const z=$('cropZoom');
+    z.value=Math.max(0.5,Math.min(4,parseFloat(z.value)-e.deltaY*0.002));
+    updateCrop();
+  }
+  window.addEventListener('DOMContentLoaded',()=>{
+    const s=$('cropStage');
+    s.addEventListener('mousedown',onStart);
+    window.addEventListener('mousemove',onMove);
+    window.addEventListener('mouseup',onEnd);
+    s.addEventListener('touchstart',onStart,{passive:false});
+    s.addEventListener('touchmove',onMove,{passive:false});
+    s.addEventListener('touchend',onEnd);
+    s.addEventListener('wheel',onWheel,{passive:false});
+  });
+})();
+function re(){renderO();renderM(getFilt());renderMgt();}
+
+/* ════════════ PERSON EDIT ════════════ */
+let editPhData=null; // holds new photo data for new/editing member
+
+function pickEditPh(){$('editPhIn').click()}
+function onEditPhCh(ev){
+  const f=ev.target.files[0];if(!f)return;
+  rf(f,url=>openCropper(url,'edit'));
+  ev.target.value='';
+}
+
+function openEdit(id){
+  editId=id;editPhData=null;
+  // Refresh datalist with all existing custom roles
+  const dl=document.getElementById('orList');
+  const fixed=['會長','副會長','財務組','活動組','公益組','文書組','舞蹈組'];
+  const custom=[...new Set(people.filter(p=>p.officerRole&&!fixed.includes(p.officerRole)).map(p=>p.officerRole))];
+  dl.innerHTML=fixed.map(v=>`<option value="${v}">`).join('')+custom.map(v=>`<option value="${v}">`).join('');
+  if(id){
+    const p=people.find(x=>x.id===id);if(!p)return;
+    $('e_n').value=p.name;$('e_hus').value=p.husband||'';$('e_ph').value=p.phone||'';
+    $('e_cl').value=p.clinic||'';$('e_ca').value=p.clinicAddr||'';$('e_ad').value=p.address||'';
+    $('e_grp').value=p.group||'';$('e_ldr').value=p.isLeader?'1':'0';
+    $('e_or').value=p.officerRole||'';$('e_oh').value=p.isOfficerHead?'1':'0';
+    // Load existing photo
+    $('editPh').innerHTML=p.photo?`<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:'🌸';
+    $('editTtl').textContent='編輯 · '+p.name;$('delPBtn').style.display='';
+  }else{
+    ['e_n','e_hus','e_ph','e_cl','e_ca','e_ad'].forEach(x=>$(x).value='');
+    $('e_grp').value='1';$('e_ldr').value='0';$('e_or').value='';$('e_oh').value='0';
+    $('editPh').innerHTML='🌸';
+    $('editTtl').textContent='新增成員';$('delPBtn').style.display='none';
+  }
+  $('editOv').classList.add('on');
+}
+
+function savePerson(){
+  const name=$('e_n').value.trim();if(!name){toast('請輸入姓名');return}
+  const or=$('e_or').value;
+  const grp=grpCfg(or);
+  const oTitle=(or&&$('e_oh').value==='1')?grp.title:'';
+  const data={name,husband:$('e_hus').value.trim(),phone:$('e_ph').value.trim(),
+    clinic:$('e_cl').value.trim(),clinicAddr:$('e_ca').value.trim(),address:$('e_ad').value.trim(),
+    group:$('e_grp').value,isLeader:$('e_ldr').value==='1',
+    officerRole:or,isOfficerHead:$('e_oh').value==='1',officerTitle:oTitle};
+  if(editId){
+    const i=people.findIndex(x=>x.id===editId);
+    if(i>=0){
+      if(editPhData)data.photo=editPhData;
+      people[i]={...people[i],...data};
+    }
+  }else{
+    people.push({id:'p'+Date.now(),photo:editPhData||null,...data});
+  }
+  persist();closeOv('editOv');re();toast(editId?'已儲存 ✓':'成員已新增 ✓');
+}
+
+/* ════════════ MANAGE PAGE ════════════ */
+function renderMgt(){
+  const groups=['', '1','2','3','4','5'];
+  const labels={'':'幹部（無分組）','1':'第一組','2':'第二組','3':'第三組','4':'第四組','5':'第五組'};
+  let html='';
+  // Officers without group first, then by group
+  groups.forEach(g=>{
+    let list;
+    if(g==='')list=people.filter(p=>!p.group&&p.officerRole);
+    else list=people.filter(p=>p.group===g);
+    if(!list.length)return;
+    const gc=g?GC[g]:'var(--sage-d)';
+    html+=`<div class="mgt-section">
+      <div class="mgt-hdr">
+        <span class="mgt-hdr-t" style="color:${gc}">${labels[g]} · ${list.length}人</span>
+      </div>
+      ${list.map(p=>{
+        const grp=grpCfg(p.officerRole);
+        const oTitle=p.isOfficerHead&&p.officerRole?grp.title:p.officerRole;
+        return `<div class="mgt-row">
+          <div class="mava" style="width:44px;height:44px;flex-shrink:0" onclick="inlinePh('${p.id}')">
+            ${p.photo?`<img src="${p.photo}" alt="${p.name}">`:'🌸'}
+            <div class="phup" style="border-radius:50%;font-size:12px">📷</div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="mgt-name">${p.name}</div>
+            <div class="mgt-sub">📞 ${fp(p.phone)}${p.husband?' · '+p.husband:''}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+            ${p.isLeader?'<span class="mgt-badge ldr">👑 組長</span>':''}
+            ${p.officerRole?`<span class="mgt-badge ofr">${oTitle}</span>`:''}
+          </div>
+          <button class="mgt-btn" onclick="openEdit('${p.id}')" title="編輯" style="width:auto;padding:0 14px;border-radius:var(--rp);font-size:13px;gap:4px">✎ 編輯</button>
+        </div>`;
+      }).join('')}
+    </div>`;
+  });
+  $('mgtList').innerHTML=html||'<div class="empty">暫無成員</div>';
+}
+
+/* ════════════ CALENDAR ════════════ */
+function renderCal(){
+  $('calYr').textContent=calY+'年';$('calMo').textContent=MOZH[calMo];
+  const first=new Date(calY,calMo,1).getDay(),last=new Date(calY,calMo+1,0).getDate();
+  const td=new Date(),evDates=events.map(e=>e.date);
+  let h='';
+  for(let i=0;i<first;i++)h+=`<div class="cday grey">${new Date(calY,calMo,-first+i+1).getDate()}</div>`;
+  for(let d=1;d<=last;d++){
+    const ds=`${calY}-${String(calMo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isT=td.getFullYear()===calY&&td.getMonth()===calMo&&td.getDate()===d;
+    h+=`<div class="cday${isT?' today':''}${evDates.includes(ds)?' hasev':''}${selDate===ds?' sel':''}" onclick="clickDay('${ds}')">${d}</div>`;
+  }
+  $('calDays').innerHTML=h;
+}
+function calNav(d){calMo+=d;if(calMo>11){calMo=0;calY++}if(calMo<0){calMo=11;calY--}renderCal()}
+function clickDay(ds){
+  selDate=selDate===ds?null:ds;renderCal();
+  const de=events.filter(e=>e.date===ds);
+  if(selDate&&de.length){$('evSect').textContent=ds.slice(5).replace('-','月')+'日 活動';renderEvList(de)}
+  else{$('evSect').textContent='全年活動一覽';renderEvents()}
+}
+function renderEvents(){
+  const s=[...events].sort((a,b)=>a.date.localeCompare(b.date));
+  renderEvList(s);
+}
+function renderEvList(list){
+  const td=new Date().toISOString().slice(0,10);
+  $('evList').innerHTML=list.length?list.map(e=>{
+    const d=new Date(e.date+'T00:00:00');
+    const isPast=e.date<td;
+    const isToday=e.date===td;
+    const details=[e.time?'⏱ '+e.time:'',e.place?'📍 '+e.place:'',e.desc||''].filter(Boolean).join('　');
+    return `<div class="evc${isPast?' evc-past':''}" onclick="openEv('${e.id}')">
+      <div class="evdt">
+        <div class="evmo">${MEN[d.getMonth()]}</div>
+        <div class="evd">${d.getDate()}</div>
+        <div class="evwk">${WK[d.getDay()]}</div>
+        ${isToday?'<div style="font-size:10px;color:var(--sage-d);letter-spacing:1px;margin-top:3px;font-family:var(--font-s)">今日</div>':''}
+      </div>
+      <div class="evinfo">
+        <div class="evn">${e.name}</div>
+        ${details?`<div class="evd2">${details}</div>`:''}
+        <div class="evhint">點擊可編輯或刪除</div>
+      </div>
+    </div>`;
+  }).join(''):'<div class="empty">暫無活動</div>';
+}
+
+/* ════════════ EVENT EDIT ════════════ */
+function openEv(id){
+  editEvId=id;
+  if(id){
+    const e=events.find(x=>x.id===id);if(!e)return;
+    $('ev_n').value=e.name;$('ev_d').value=e.date;$('ev_t').value=e.time||'';
+    $('ev_p').value=e.place||'';$('ev_c').value=e.desc||'';
+    $('evTtl').textContent='編輯活動';$('delEvBtn').style.display='';
+  }else{
+    ['ev_n','ev_t','ev_p','ev_c'].forEach(x=>$(x).value='');
+    $('ev_d').value=selDate||new Date().toISOString().slice(0,10);
+    $('evTtl').textContent='新增活動';$('delEvBtn').style.display='none';
+  }
+  $('evOv').classList.add('on');
+}
+function saveEv(){
+  const n=$('ev_n').value.trim();if(!n){toast('請輸入活動名稱');return}
+  if(editEvId){
+    const e=events.find(x=>x.id===editEvId);
+    if(e){e.name=n;e.date=$('ev_d').value;e.time=$('ev_t').value;e.place=$('ev_p').value.trim();e.desc=$('ev_c').value.trim();}
+  }else{
+    events.push({id:'ev'+Date.now(),name:n,date:$('ev_d').value,time:$('ev_t').value,place:$('ev_p').value.trim(),desc:$('ev_c').value.trim()});
+  }
+  persist();renderCal();renderEvents();closeOv('evOv');toast(editEvId?'活動已更新 ✓':'活動已新增 ✓');
+}
+
+/* ════════════ DELETE CONFIRM ════════════ */
+function confDel(type){
+  if(type==='person'){
+    const p=people.find(x=>x.id===editId);
+    showConf('確認刪除成員',`確定要刪除「${p?.name||'此成員'}」嗎？`,()=>{
+      people=people.filter(x=>x.id!==editId);persist();closeOv('editOv');re();toast('成員已刪除 ✓');
+    });
+  }else{
+    const e=events.find(x=>x.id===editEvId);
+    showConf('確認刪除活動',`確定要刪除「${e?.name||'此活動'}」嗎？`,()=>{
+      events=events.filter(x=>x.id!==editEvId);persist();renderCal();renderEvents();closeOv('evOv');toast('活動已刪除 ✓');
+    });
+  }
+}
+function showConf(t,m,cb){$('confT').textContent=t;$('confM').textContent=m;confCb=cb;$('confOv').classList.add('on')}
+function doConf(){if(confCb)confCb();closeConf()}
+function closeConf(){$('confOv').classList.remove('on');confCb=null}
+
+/* ════════════ HELPERS ════════════ */
+function fp(p){if(!p||p==='—')return '—';const c=p.replace(/[-\s]/g,'');if(c.length===10)return c.replace(/(\d{4})(\d{3})(\d{3})/,'$1-$2-$3');return p||'—'}
+function tel(p){if(p&&p!=='—')window.location.href=`tel:${p}`}
+function gmap(a){if(a)window.open('https://maps.google.com/?q='+encodeURIComponent(a),'_blank')}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+function closeOv(id){$(id).classList.remove('on')}
+function ovBg(e,id){if(e.target.id===id)closeOv(id)}
+
+
+/* ════ AUTH ════ */
+const KA='tmlaAuth';
+let currentUser=null;
+
+function normPhone(p){
+  if(!p)return '';
+  return p.replace(/[\s\-()]/g,'').replace(/^\+886/,'0').replace(/^886/,'0');
+}
+
+
+
+function doLogin(){
+  const raw=$('loginInput').value.trim();
+  const phone=normPhone(raw);
+  if(!phone){showLoginErr('請輸入手機號碼');return;}
+
+  // Check member list
+  const match=people.find(p=>normPhone(p.phone||'')===phone);
+  if(match){
+    // 幹部（有officerRole）或組長 → 管理員權限
+    // 管理員：會長、副會長、文書長（isOfficerHead）+ 所有組長
+    const adminRoles=['會長','副會長','文書組'];
+    const isAdmin=!!(match.isLeader||(match.isOfficerHead&&adminRoles.includes(match.officerRole)));
+    loginSuccess({id:match.id,name:match.name,phone,isAdmin});
+    return;
+  }
+
+  showLoginErr('找不到此手機號碼，請確認後重試');
+  $('loginInput').classList.add('err');
+  setTimeout(()=>$('loginInput').classList.remove('err'),500);
+}
+
+function loginSuccess(user){
+  currentUser=user;
+  // Persist session
+  try{sessionStorage.setItem(KA,JSON.stringify(user))}catch(_){}
+  $('loginErr').textContent='';
+  $('loginScreen').classList.add('hide');
+  setTimeout(()=>{$('loginScreen').style.display='none';},400);
+  $('adminName').textContent=user.name;
+  applyPermissions();
+  toast('歡迎，'+user.name+' 👋');
+}
+
+function applyPermissions(){
+  const isAdmin=currentUser?.isAdmin;
+  const lock=$('mgtLock');
+  const content=$('mgtContent');
+  if(isAdmin){
+    lock.classList.remove('on');
+    if(content)content.style.display='';
+    renderMgt();
+  }else{
+    lock.classList.add('on');
+    lock.innerHTML='<div class="lock-ico">🔒</div><div class="lock-msg">管理功能僅限幹部使用</div><div style="font-size:12px;color:var(--t4);font-family:var(--font-s);letter-spacing:1.5px;margin-top:8px">請以幹部手機號碼重新登入</div>';
+    if(content)content.style.display='none';
+  }
+}
+
+
+
+function showLoginErr(msg){
+  $('loginErr').textContent=msg;
+  setTimeout(()=>{$('loginErr').textContent=''},3000);
+}
+
+
+
+function showAdminMenu(){
+  if(!currentUser)return;
+  doLogout();
+}
+
+
+
+function doLogout(){
+  currentUser=null;
+  try{sessionStorage.removeItem(KA)}catch(_){}
+  $('loginInput').value='';
+  $('loginErr').textContent='';
+  $('loginScreen').style.display='flex';
+  requestAnimationFrame(()=>$('loginScreen').classList.remove('hide'));
+  $('adminName').textContent='—';
+  applyPermissions();
+}
+
+function tryRestoreSession(){
+  try{
+    const s=sessionStorage.getItem(KA);
+    if(s){const u=JSON.parse(s);loginSuccess(u);return true;}
+  }catch(_){}
+  return false;
+}
+
+/* ════════════ INIT ════════════ */
+async function init(){
+  const now=new Date();calY=now.getFullYear();calMo=now.getMonth();
+  initFirebase();
+  await loadCloud();
+  renderO();renderM(getFilt());renderCal();renderEvents();updateCounts();
+  if(!tryRestoreSession()){
+    $('loginScreen').style.display='flex';
+    $('loginScreen').classList.remove('hide');
+  }
+}
+init();
+</script>
+</body>
+</html>
